@@ -4,6 +4,20 @@
    according to the page's <html lang>. */
 window.COURSE_CHANGELOG = [
   {
+    version: "4.2.2",
+    date: "2026-12-01",
+    title: "פרק 1 מתאר נכון מתי Claude מבקש אישור",
+    titleEn: "Lesson 1 now describes correctly when Claude asks for approval",
+    changes: [
+      "פרק 1: במקום ״כל פעולה משמעותית דורשת אישור״ — הסבר שזה תלוי במצב ההרשאות (ב-Auto עריכות בתיקיית העבודה עוברות מיד), והמלצה להתחיל ב-Manual כדי לראות כל פעולה",
+      "פרק 2: הגרסה המדויקת שבה Auto הפך למצב הפתיחה — 2.1.283, בטרמינל וב-VS Code, אם המצב זמין לחשבון ולמודל"
+    ],
+    changesEn: [
+      "Lesson 1: instead of \"every significant action needs approval\" — an explanation that it depends on the permission mode (in Auto, edits inside the working folder go straight through), and a recommendation to start in Manual so you see every action",
+      "Lesson 2: the exact version in which Auto became the starting mode — 2.1.283, in the terminal and VS Code, if the mode is available for your account and model"
+    ]
+  },
+  {
     version: "4.2.1",
     date: "2026-12-01",
     title: "דיוקים בעקבות ביקורת חיצונית",
