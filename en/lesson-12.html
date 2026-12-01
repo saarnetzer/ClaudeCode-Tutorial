@@ -33,6 +33,7 @@
   <span class="kicker">Lesson 12 of 13</span><span class="readtime">⏱ about 35 min</span>
   <h1>Building an agent squad — principles, patterns and infrastructure</h1>
   <p class="lead">In Lesson 8 you met subagents — helpers one agent activates. Now we level up: an <strong>agent squad</strong> — a group of agents with defined roles, divided work and a shared deliverable. Like the difference between one talented employee and a whole department working for you.</p>
+  <p class="docref">📖 Official docs for this lesson: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Subagents</a> · <a href="https://code.claude.com/docs/en/common-workflows" target="_blank" rel="noopener">Common workflows</a> · If anything here doesn't match what you see, the docs win — and we'd love to <a href="feedback.html">hear about it</a>.</p>
 
   <h2>What you'll learn</h2>
   <ul class="checklist">
@@ -240,6 +241,7 @@ for await (const message of result) {
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 12.1</span> Your first pipeline</div>
     <p>Create a minimal three-agent squad in your project: planner, coder, reviewer (you can build on the Lesson 8 agents). Write the <code dir="ltr">/build-feature</code> command from the example and run it on a small real feature. Follow the handoffs between agents.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span><code dir="ltr">/build-feature</code> runs end to end; the UI shows three handoffs (planner → coder → reviewer); the feature works when you check it yourself; and <code dir="ltr">git diff</code> contains only what the plan listed.</div>
     <details class="solution"><summary>What to check</summary>
       <p>The three handoff points: is SPEC.md created and detailed? Does the code actually follow the SPEC? Is the review report graded and pointing at files? If a handoff "leaked" (an agent ignored its predecessor's deliverable) — sharpen the receiving agent's contract: "first read SPEC.md and act only on it".</p>
     </details>
@@ -248,6 +250,7 @@ for await (const message of result) {
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 12.2</span> Two agents in parallel</div>
     <p>Pick two independent tasks in your project (say: improving page A and improving page B). Create two worktrees, run Claude in both in parallel, and merge the two branches at the end. Record: how much time did you save, and what did the merge cost you?</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span><code dir="ltr">git worktree list</code> shows two worktrees; at the end both branches are merged, the tests pass, and you have two numbers written down: the time you saved, and the time you spent merging and resolving conflicts.</div>
     <details class="solution"><summary>Key takeaway</summary>
       <p>If the merge went smoothly — the tasks were truly independent, and that's the pattern's real profit. If there were conflicts — you learned something more important: the boundary between the tasks ran through the wrong place. A good split follows the project's natural seams (different files/folders), not across them.</p>
     </details>
@@ -256,6 +259,7 @@ for await (const message of result) {
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 12.3</span> The squad engineer</div>
     <p>Take the squad from exercise 12.1 and break it on purpose: have the planner write a vague one-line plan ("build it well"). Run the chain and watch the error roll down the pipeline. Then fix — add a structure requirement to the planner (numbered steps, affected files, success criterion) and run again.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>In the first run you can point to at least one place where the vague plan caused a mistake further down the chain. In the second run the plan has numbered steps, affected files and a success criterion — and the result meets the criterion the plan itself set.</div>
     <details class="solution"><summary>Why this exercise matters</summary>
       <p>In an agent squad, output quality is set by the weakest link — and it's almost always the handoff quality, not the agent quality. Comparing the two runs teaches more than any theory: a good plan at the start of the chain is worth more than a genius agent at its end.</p>
     </details>

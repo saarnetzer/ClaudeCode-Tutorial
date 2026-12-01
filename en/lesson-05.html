@@ -33,6 +33,7 @@
   <span class="kicker">Lesson 5 of 13</span><span class="readtime">⏱ about 25 min</span>
   <h1>Custom commands and Skills</h1>
   <p class="lead">Any request you've caught yourself typing for the third time deserves to become a one-word command. In this lesson we'll build our own slash commands, then level up to Skills: knowledge packages Claude pulls in by itself at the right moment.</p>
+  <p class="docref">📖 Official docs for this lesson: <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Skills</a> · If anything here doesn't match what you see, the docs win — and we'd love to <a href="feedback.html">hear about it</a>.</p>
 
   <h2>What you'll learn</h2>
   <ul class="checklist">
@@ -62,6 +63,10 @@ that proves the fix, and show me a summary before committing.</code></pre>
   <div class="callout tip">
     <span class="co-title">✅ Personal global commands</span>
     Commands placed in <code dir="ltr">~/.claude/commands/</code> are available in all your projects. Commands in the project's <code dir="ltr">.claude/commands/</code> go into git and are shared with the whole team — a team process library.
+  </div>
+  <div class="callout info">
+    <span class="co-title">💡 Commands and Skills have merged</span>
+    In recent versions of Claude Code, custom commands were merged into the Skills mechanism (later in this lesson). Files in <code dir="ltr">.claude/commands/</code> keep working exactly as described here, so this is an easy way to start. When you want more — supporting files or automatic invocation — move the command to <code dir="ltr">.claude/skills/&lt;name&gt;/SKILL.md</code>. <code dir="ltr">$ARGUMENTS</code> works there too, and you can still invoke it with <code>/name</code>.
   </div>
 
   <h2>Skills — knowledge that loads itself</h2>
@@ -138,6 +143,7 @@ claude plugin install formatter@your-org --scope project
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 5.1</span> Your first command</div>
     <p>Think of a request you've already typed to Claude more than once, and turn it into a command in <code dir="ltr">.claude/commands/</code>. No idea? Create <code>/explain</code> — a command that explains a file: takes a path as <code dir="ltr">$ARGUMENTS</code> and returns a structured explanation: role, dependencies, weak points.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>The command shows up in autocomplete when you type <code>/</code>, and <code dir="ltr">/explain</code> with a real file path returns the four sections in the order you defined.</div>
     <details class="solution"><summary>Sample solution</summary>
       <pre><span class="pre-label">.claude/commands/explain.md</span><code>Read the file $ARGUMENTS and explain:
 1. Its role in one sentence
@@ -151,6 +157,7 @@ Keep it short and clear.</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 5.2</span> A Skill that loads itself</div>
     <p>Create a Skill named <code>commit-style</code> that defines a commit-message style (e.g.: a <code dir="ltr">type: summary</code> template, body explaining "why" not "what"). The description must make it load whenever a commit is created. Test: open a new conversation, make a change, ask for a commit — and check the style is enforced without you mentioning it.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>In a new session, make a change and ask only "commit this", without mentioning the style. <code dir="ltr">git log -1</code> shows a message that matches your template.</div>
     <details class="solution"><summary>Key point</summary>
       <p>If the Skill doesn't load — the problem is almost always the description. Phrase it as an answer to "when to use?": <code>Use when creating git commits or writing commit messages</code>. A too-generic description ("style rules") gives the model no reason to pull it in.</p>
     </details>
@@ -159,6 +166,7 @@ Keep it short and clear.</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 5.3</span> A team library</div>
     <p>Build a full "project kit": at least two commands (<code>/check</code>, <code dir="ltr">/new-feature</code>) and one Skill, and commit everything to git tidily. Bonus: ask Claude itself to build the commands — describe your process and it will write the files.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span><code dir="ltr">git ls-files .claude</code> lists both commands and the Skill. Clone the repo into another folder (<code dir="ltr">git clone</code>), open Claude there — and the commands are available.</div>
     <details class="solution"><summary>Why it's worth the effort</summary>
       <p>When <code dir="ltr">.claude/</code> lives in the repo, every teammate (and every autonomous agent that will run on the repo in the future!) gets exactly the same processes. This infrastructure will serve you directly in Lessons 10–11.</p>
     </details>

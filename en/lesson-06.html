@@ -33,6 +33,7 @@
   <span class="kicker">Lesson 6 of 13</span><span class="readtime">⏱ about 25 min</span>
   <h1>Hooks — automating your workflow</h1>
   <p class="lead">Until now we asked Claude to do things. Hooks are the opposite: <em>your</em> code running automatically around Claude's actions — no asking, no relying on memory, one hundred percent of the time. It's the difference between "please run the formatter" and "the formatter always runs, period".</p>
+  <p class="docref">📖 Official docs for this lesson: <a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">Hooks</a> · If anything here doesn't match what you see, the docs win — and we'd love to <a href="feedback.html">hear about it</a>.</p>
 
   <h2>What you'll learn</h2>
   <ul class="checklist">
@@ -71,7 +72,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "npx prettier --write \"$CLAUDE_FILE_PATHS\" 2&gt;/dev/null || true"
+            "command": "f=$(jq -r '.tool_input.file_path') &amp;&amp; npx prettier --write \"$f\" 2&gt;/dev/null || true"
           }
         ]
       }
@@ -79,6 +80,14 @@
   }
 }</code></pre>
   <p>What happens here: every time Claude edits or writes a file (the <code>matcher</code> catches the Edit and Write tools), prettier runs on the touched file. From now on there is no "forgot to format" — there is a law of nature.</p>
+  <h3>How does the hook know which file?</h3>
+  <p>Claude Code sends every hook the details of the action as <strong>JSON on stdin</strong>. For a file edit, the full path is in the <code dir="ltr">tool_input.file_path</code> field. In the example above, <code>jq</code> pulls the path out of the JSON (it needs to be installed: <code dir="ltr">brew install jq</code>, <code dir="ltr">apt install jq</code> or <code dir="ltr">winget install jqlang.jq</code>). The input looks like this:</p>
+  <pre><code>{
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Edit",
+  "tool_input": { "file_path": "/home/me/project/src/app.js", ... }
+}</code></pre>
+  <p>In addition, the <code dir="ltr">$CLAUDE_PROJECT_DIR</code> variable holds the project's root folder — use it whenever a hook needs a fixed path, such as a script or a log file.</p>
 
   <div class="callout info">
     <span class="co-title">💡 Why not just write it in CLAUDE.md?</span>
@@ -146,6 +155,7 @@ sys.exit(0)</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 6.1</span> A first hook</div>
     <p>Define a PostToolUse hook that runs after every file edit and appends a log line to <code dir="ltr">.claude/edits.log</code> (date + path). Ask Claude to edit something, and verify the log updates. Tip: you can ask Claude itself to write the config!</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>After two edits, <code dir="ltr">cat .claude/edits.log</code> shows two lines with a date and a full path. If you only see a date without a path, <code>jq</code> probably isn't installed.</div>
     <details class="solution"><summary>Sample solution</summary>
       <pre><code>{
   "hooks": {
@@ -155,21 +165,25 @@ sys.exit(0)</code></pre>
         "hooks": [
           {
             "type": "command",
-            "command": "echo \"$(date '+%F %T') $CLAUDE_FILE_PATHS\" &gt;&gt; .claude/edits.log"
+            "command": "echo \"$(date '+%F %T') $(jq -r '.tool_input.file_path')\" &gt;&gt; \"$CLAUDE_PROJECT_DIR/.claude/edits.log\""
           }
         ]
       }
     ]
   }
 }</code></pre>
-      <p>On Windows replace the command with: <code dir="ltr">powershell -c "Add-Content .claude/edits.log \"$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $env:CLAUDE_FILE_PATHS\""</code></p>
-      <p>A log like this is an excellent way to "see" what an agent did during long runs.</p>
+      <p>On Windows, save the script below and set the command to <code dir="ltr">powershell -NoProfile -File .claude/hooks/log-edit.ps1</code>. It reads the same JSON from stdin:</p>
+      <pre><span class="pre-label">.claude/hooks/log-edit.ps1</span><code>$data = [Console]::In.ReadToEnd() | ConvertFrom-Json
+$line = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $($data.tool_input.file_path)"
+Add-Content -Path "$env:CLAUDE_PROJECT_DIR\.claude\edits.log" -Value $line</code></pre>
+      <p>The path comes from the JSON on stdin, and the log goes to a fixed path thanks to <code dir="ltr">$CLAUDE_PROJECT_DIR</code>. A log like this is an excellent way to "see" what an agent did during long runs.</p>
     </details>
   </div>
 
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 6.2</span> Your own gatekeeper</div>
     <p>Write a PreToolUse hook (you can build on the Python above) that blocks any edit of files under a <code>secrets/</code> folder. Create such a folder with a dummy file, explicitly ask Claude to edit it — and verify it gets blocked and explains why.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>Claude reports that the edit was blocked and quotes the explanation you wrote to stderr, and <code dir="ltr">git diff secrets/</code> is empty. Editing a file outside the folder still works normally.</div>
     <details class="solution"><summary>Solution direction</summary>
       <p>In the matcher catch <code>Edit|Write</code>. In the script check whether <code dir="ltr">tool_input.file_path</code> contains <code>secrets/</code> — if so, exit 2 with an explanation on stderr. The important experience: seeing Claude accept the block, explain it to you, and not try to work around it.</p>
     </details>
@@ -178,8 +192,9 @@ sys.exit(0)</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 6.3</span> "Are you really done?"</div>
     <p>Define a Stop hook that runs the project's tests when Claude finishes responding, and writes the result to a file. Upgrade: think (and check the <code>/hooks</code> docs) how a Stop hook can send Claude back to work when tests fail.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>Break a test on purpose and give Claude a small task. It doesn't end its turn while the tests are red — it keeps going and fixes them — and the results file ends with a green run. It also doesn't get stuck in an endless loop.</div>
     <details class="solution"><summary>Solution direction</summary>
-      <p>A Stop hook that exits with code 2 and explains on stderr ("tests failed, fix before finishing") sends Claude back to work. Beware infinite loops — bound the check so it can't fail forever. This pattern, "you're not done until the checks are green", is one of the strongest autonomy engines.</p>
+      <p>A Stop hook that exits with code 2 and explains on stderr ("tests failed, fix before finishing") sends Claude back to work. Beware infinite loops: the JSON the hook receives includes a <code dir="ltr">stop_hook_active</code> field, which is <code>true</code> when Claude is already continuing because of an earlier Stop hook. Check it so you don't block again and again on a problem that won't resolve (Claude Code also stops on its own after a number of consecutive continuations). This pattern, "you're not done until the checks are green", is one of the strongest autonomy engines.</p>
     </details>
   </div>
 

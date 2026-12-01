@@ -33,6 +33,7 @@
   <span class="kicker">Lesson 8 of 13</span><span class="readtime">⏱ about 25 min</span>
   <h1>Subagents — a team of specialists</h1>
   <p class="lead">Why one agent when you can have a team? Subagents are specialist agents — a code reviewer, a test writer, a researcher — that the main agent activates by itself when a task fits them. Each with its own instructions, its own tools, and its own clean context window.</p>
+  <p class="docref">📖 Official docs for this lesson: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Subagents</a> · If anything here doesn't match what you see, the docs win — and we'd love to <a href="feedback.html">hear about it</a>.</p>
 
   <h2>What you'll learn</h2>
   <ul class="checklist">
@@ -110,6 +111,7 @@ Return a short, focused answer - not everything you read.</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 8.1</span> Assemble the team</div>
     <p>Create <code>code-reviewer</code> in your project (copy the example and adapt it to your rules). Make a code change with a small deliberate bug (e.g. an inverted condition), and ask for a review. Verify the bug is caught and you get a graded report.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>The UI shows the task handed to code-reviewer; the report names the bug you planted with file, line and "critical" severity; and <code dir="ltr">git diff</code> didn't change during the review — the reviewer edited nothing.</div>
     <details class="solution"><summary>What should happen</summary>
       <p>You'll see in the interface that the task is handed to a subagent (separate indicator), and the report comes back structured per the instructions. If the reviewer "misses" the bug — sharpen its system prompt. Writing instructions for an agent is a skill you train.</p>
     </details>
@@ -118,6 +120,7 @@ Return a short, focused answer - not everything you read.</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 8.2</span> A work chain</div>
     <p>Create <code>test-writer</code> too, then give the main agent a combined task: "add a quantity-based discount function, have test-writer cover it with tests, then have code-reviewer review everything". Watch the team management.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>A new test file exists, and <code>npm test</code> (or the equivalent) passes when you run it yourself. Break the discount function on purpose — and the tests fail.</div>
     <details class="solution"><summary>What to look for</summary>
       <p>The main agent acts as a manager: writes the code, delegates the tests, delegates the review, and merges the results. If the review raises a critical finding — ask it to fix and re-review. You've got a full quality pipeline in one command.</p>
     </details>
@@ -126,6 +129,7 @@ Return a short, focused answer - not everything you read.</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 8.3</span> An agent of your own</div>
     <p>Think of a specialization <em>you</em> are missing — an API documenter? accessibility checker? UI translator? — and write it a complete subagent: a description that gets it called at the right time, tools matching the real need, and a detailed process. Run it on a real task.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>The subagent was called at least once without you naming it, its output follows the format you defined, and if you gave it no edit tools, asking it to edit fails.</div>
     <details class="solution"><summary>Sample idea</summary>
       <p><code dir="ltr">a11y-checker</code>: Read/Grep/Glob tools only; checks image alts, color contrast, form labels, keyboard navigation; returns a report with severity and a suggested fix per finding. Pairs beautifully with Playwright from Lesson 7.</p>
     </details>

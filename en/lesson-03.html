@@ -33,6 +33,7 @@
   <span class="kicker">Lesson 3 of 13</span><span class="readtime">⏱ about 25 min</span>
   <h1>Working with Git and GitHub</h1>
   <p class="lead">Git is the safety net that turns working with an agent from scary to calm: every change is recorded, and every mistake is reversible. The good news — with Claude Code you don't need to memorize a single git command. Ask in words; it executes.</p>
+  <p class="docref">📖 Official docs for this lesson: <a href="https://code.claude.com/docs/en/common-workflows" target="_blank" rel="noopener">Common workflows</a> · If anything here doesn't match what you see, the docs win — and we'd love to <a href="feedback.html">hear about it</a>.</p>
 
   <h2>What you'll learn</h2>
   <ul class="checklist">
@@ -108,6 +109,7 @@
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 3.1</span> A first managed repo</div>
     <p>Take one of the projects from previous lessons and ask Claude to: initialize a git repo, create a suitable <code>.gitignore</code>, and make a first commit. Then change something small and ask "show me what changed and commit".</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span><code dir="ltr">git log --oneline</code> shows two commits with messages that describe the content, <code dir="ltr">git status</code> is clean, and a <code>.gitignore</code> exists that doesn't hide source files.</div>
     <details class="solution"><summary>What should happen</summary>
       <p>Claude will run <code dir="ltr">git init</code>, figure out which files don't belong in the repo (node_modules, temp files) for the gitignore, and write a commit message describing the content. Notice the second message describes the <em>change</em>, not the project.</p>
     </details>
@@ -116,6 +118,7 @@
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 3.2</span> Practicing recovery — on purpose</div>
     <p>In the previous exercise's project (after a commit!), ask Claude to "delete half the code in the main file" (yes, really). Then recover: "return to the state of the last commit". Verify everything came back.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>After the restore, <code dir="ltr">git status</code> is clean, <code dir="ltr">git diff</code> is empty, and the app works exactly as it did before the "deletion".</div>
     <details class="solution"><summary>Why this exercise matters</summary>
       <p>Whoever experiences one successful recovery stops being afraid. The fear "the agent will ruin something" evaporates when you know for certain that anything after a commit is reversible in 10 seconds. It changes your entire way of working.</p>
     </details>
@@ -124,6 +127,7 @@
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 3.3</span> A feature end to end</div>
     <p>Create a repo on GitHub (or use an existing one), and run the full flow in one request: new branch → a real change → commit → push → Pull Request with a full description. Required: a GitHub account (free — <a href="git-basics.html#github-account">setup guide</a>) and <code>gh</code> installed and signed in (<code dir="ltr">gh auth login</code>).</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>On GitHub there is a PR from the new branch with a description explaining what and why, and the Files changed tab contains only the change you asked for.</div>
     <details class="solution"><summary>Peek at the solution</summary>
       <p>Sample request: <code>open a branch fix/typos, fix typos in the README, commit, push, and open a PR with a description</code>. If <code>gh</code> isn't signed in, Claude will tell you and explain how — that's a way to learn, too.</p>
     </details>

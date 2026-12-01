@@ -33,6 +33,7 @@
   <span class="kicker">פרק 5 מתוך 13</span><span class="readtime">⏱ כ-25 דק'</span>
   <h1>פקודות מותאמות אישית ו‑Skills</h1>
   <p class="lead">כל בקשה שמצאתם את עצמכם מקלידים בפעם השלישית — ראויה להפוך לפקודה של מילה אחת. בפרק הזה נבנה פקודות Slash משלנו, ואז נעלה שלב ל‑Skills: חבילות ידע ש‑Claude שולף בעצמו ברגע הנכון.</p>
+  <p class="docref">📖 התיעוד הרשמי לנושא הפרק: <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Skills</a> · אם משהו כאן לא תואם למה שאתם רואים — התיעוד קובע, ונשמח <a href="feedback.html">לשמוע</a>.</p>
 
   <h2>מה נלמד בפרק</h2>
   <ul class="checklist">
@@ -62,6 +63,10 @@
   <div class="callout tip">
     <span class="co-title">✅ פקודות אישיות גלובליות</span>
     פקודות ששמות ב‑<code dir="ltr">~/.claude/commands/</code> זמינות בכל הפרויקטים שלכם. פקודות ב‑<code dir="ltr">.claude/commands/</code> של הפרויקט נכנסות ל‑git ומשותפות לכל הצוות — ספריית תהליכים צוותית.
+  </div>
+  <div class="callout info">
+    <span class="co-title">💡 פקודות ו‑Skills התאחדו</span>
+    בגרסאות החדשות של Claude Code, פקודות מותאמות אוחדו לתוך מנגנון ה‑Skills (בהמשך הפרק). קבצים ב‑<code dir="ltr">.claude/commands/</code> ממשיכים לעבוד בדיוק כמו שמתואר כאן, ולכן זו דרך פשוטה להתחיל. כשתרצו יותר — קבצים נלווים או הפעלה אוטומטית — העבירו את הפקודה ל‑<code dir="ltr">.claude/skills/&lt;שם&gt;/SKILL.md</code>. גם שם <code dir="ltr">$ARGUMENTS</code> עובד, ואפשר עדיין להפעיל עם <code>/שם</code>.
   </div>
 
   <h2>Skills — ידע שנשלף לבד</h2>
@@ -138,6 +143,7 @@ claude plugin install formatter@your-org --scope project
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 5.1</span> הפקודה הראשונה שלכם</div>
     <p>חשבו על בקשה שכבר כתבתם ל‑Claude יותר מפעם אחת, וצרו ממנה פקודה ב‑<code dir="ltr">.claude/commands/</code>. אין לכם רעיון? צרו <code>/explain</code> — פקודה שמסבירה קובץ: מקבלת נתיב כ‑<code dir="ltr">$ARGUMENTS</code> ומחזירה הסבר מובנה: תפקיד, תלויות, ונקודות תורפה.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>הפקודה מופיעה בהשלמה האוטומטית כשמקלידים <code>/</code>, ו‑<code dir="ltr">/explain</code> עם נתיב של קובץ אמיתי מחזיר את ארבעת הסעיפים, בסדר שהגדרתם.</div>
     <details class="solution"><summary>פתרון לדוגמה</summary>
       <pre><span class="pre-label">.claude/commands/explain.md</span><code>קרא את הקובץ $ARGUMENTS והסבר:
 1. מה תפקידו במשפט אחד
@@ -151,6 +157,7 @@ claude plugin install formatter@your-org --scope project
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 5.2</span> Skill שנטען לבד</div>
     <p>צרו Skill בשם <code>commit-style</code> שמגדיר סגנון הודעות קומיט (למשל: תבנית <code dir="ltr">type: summary</code>, גוף שמסביר "למה" ולא "מה"). ה‑description צריך לגרום לו להיטען בכל פעם שנוצר קומיט. בדקו: פתחו שיחה חדשה, עשו שינוי, בקשו קומיט — ובדקו שהסגנון נאכף בלי שהזכרתם אותו.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>בשיחה חדשה עושים שינוי ומבקשים רק ״תעשה קומיט״, בלי להזכיר את הסגנון. <code dir="ltr">git log -1</code> מראה הודעה שתואמת את התבנית שלכם.</div>
     <details class="solution"><summary>נקודת מפתח</summary>
       <p>אם ה‑Skill לא נטען — הבעיה כמעט תמיד ב‑description. נסחו אותו כתשובה לשאלה "מתי להשתמש?": <code>Use when creating git commits or writing commit messages</code>. תיאור כללי מדי ("כללי סגנון") לא ייתן למודל סיבה לשלוף אותו.</p>
     </details>
@@ -159,6 +166,7 @@ claude plugin install formatter@your-org --scope project
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 5.3</span> ספריית צוות</div>
     <p>בנו "ערכת פרויקט" שלמה: לפחות שתי פקודות (<code>/check</code>, <code dir="ltr">/new-feature</code>) ו‑Skill אחד, הכניסו הכול ל‑git עם קומיט מסודר. בונוס: בקשו מ‑Claude עצמו לבנות את הפקודות — תארו לו את התהליך שלכם והוא ינסח את הקבצים.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span><code dir="ltr">git ls-files .claude</code> מציג את שתי הפקודות ואת ה‑Skill. משכפלים את הריפו לתיקייה אחרת (<code dir="ltr">git clone</code>), פותחים בה את Claude — והפקודות זמינות שם.</div>
     <details class="solution"><summary>למה זה שווה את המאמץ</summary>
       <p>כש‑<code dir="ltr">.claude/</code> נמצא בריפו, כל חבר צוות (וכל סוכן אוטונומי שירוץ על הריפו בעתיד!) מקבל את אותם תהליכים בדיוק. זו תשתית שתשרת אתכם ישירות בפרקים 10–11.</p>
     </details>

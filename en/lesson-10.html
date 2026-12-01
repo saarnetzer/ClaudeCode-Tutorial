@@ -33,6 +33,7 @@
   <span class="kicker">Lesson 10 of 13</span><span class="readtime">⏱ about 25 min</span>
   <h1>Headless mode and CI automation</h1>
   <p class="lead">So far you've sat facing Claude. In this lesson you get up from the chair: we'll run it as a command in a script, plug it into GitHub Actions, and learn to tag <code dir="ltr">@claude</code> on a Pull Request — so it works even while you sleep. This is the first step to real autonomy.</p>
+  <p class="docref">📖 Official docs for this lesson: <a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener">Headless</a> · <a href="https://code.claude.com/docs/en/github-actions" target="_blank" rel="noopener">GitHub Actions</a> · If anything here doesn't match what you see, the docs win — and we'd love to <a href="feedback.html">hear about it</a>.</p>
 
   <h2>What you'll learn</h2>
   <ul class="checklist">
@@ -128,6 +129,14 @@ jobs:
             and missing tests. Write the review as a PR comment,
             graded by severity.</code></pre>
   <p>Add your API key as a repo secret (<code dir="ltr">ANTHROPIC_API_KEY</code>) — and from now on every PR gets an automatic reviewer within minutes of opening.</p>
+  <div class="callout tip">
+    <span class="co-title">✅ Have a Pro/Max subscription but no API key?</span>
+    Run <code dir="ltr">claude setup-token</code> on your machine. It produces a long-lived token tied to your subscription. Save it as a secret named <code dir="ltr">CLAUDE_CODE_OAUTH_TOKEN</code>, and in the workflow replace the <code dir="ltr">anthropic_api_key</code> line with <code dir="ltr">claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}</code>.
+  </div>
+  <div class="callout warn">
+    <span class="co-title">⚠️ Remember Lesson 9</span>
+    An agent that responds to comments on issues and PRs reads text anyone can write — that is exactly the prompt-injection scenario. Give the workflow only the permissions it needs (the <code>permissions</code> field in the file), and make sure every change it makes goes through a PR that a person approves.
+  </div>
 
   <div class="callout tip">
     <span class="co-title">✅ Everything you've built so far — works here too</span>
@@ -177,6 +186,7 @@ gh pr create --fill</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 10.1</span> First headless runs</div>
     <p>Run three <code dir="ltr">claude -p</code> commands on one of your projects: one asking about the code, one piping a file in, and one with <code dir="ltr">--output-format json</code>. Look at the structure of the returned JSON.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>All three commands finish without opening the interactive UI, and <code dir="ltr">claude -p "..." --output-format json | jq -r .result</code> prints just the answer. <code dir="ltr">jq .total_cost_usd</code> returns a number.</div>
     <details class="solution"><summary>What to look for in the JSON</summary>
       <p>Fields like <code>result</code> (the answer), the run's cost and the number of turns. In real automation it pays to monitor the cost field — that's how you keep a budget and spot runs that went wild.</p>
     </details>
@@ -185,6 +195,7 @@ gh pr create --fill</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 10.2</span> A maintenance script</div>
     <p>Write a script (you can ask Claude to write it!) that runs with <code dir="ltr">claude -p</code> and performs a real maintenance task in your project: lint fixes, updating the README from the code, or adding JSDoc to public functions. Insist on a minimal <code dir="ltr">--allowedTools</code> and a <code dir="ltr">--max-turns</code>.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>The script runs start to finish without approval prompts, <code dir="ltr">git diff</code> contains only the kind of change you asked for, and a second run straight afterwards produces little or no change.</div>
     <details class="solution"><summary>Checkpoint</summary>
       <p>Commit before the run; afterwards — <code dir="ltr">git diff</code> to review. If the script stops on a missing permission, add exactly the blocked tool to allowedTools — not everything. That's how you build least-privilege automation, iteratively.</p>
     </details>
@@ -193,6 +204,7 @@ gh pr create --fill</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 10.3</span> @claude on a real repo</div>
     <p>Required: a GitHub account and a repo of your own (<a href="git-basics.html#github-account">setup guide</a> if you don't have one yet). In your repo, run <code dir="ltr">/install-github-app</code> and complete the setup. Open an issue describing a small, precise feature, and tag: <code dir="ltr">@claude implement this and open a PR</code>. Review the resulting PR — critically, as if a new team member wrote it.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>A PR linked to the issue exists, its CI checks are green, and you ran the feature locally and saw it work — before merging.</div>
     <details class="solution"><summary>What should happen</summary>
       <p>Within minutes you'll see Claude respond on the issue with a progress checklist, and at the end — a link to a ready PR. If the result isn't perfect, continue the dialogue in the PR's comments: <code dir="ltr">@claude the button should work on mobile too</code>. That's a full handoff to asynchronous work.</p>
     </details>

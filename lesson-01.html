@@ -33,6 +33,7 @@
   <span class="kicker">פרק 1 מתוך 13</span><span class="readtime">⏱ כ-25 דק'</span>
   <h1>מה זה Claude Code? התקנה והרצה ראשונה</h1>
   <p class="lead">בפרק הזה תבינו מה Claude Code בעצם עושה, תתקינו אותו על המחשב שלכם, ותוך רבע שעה תריצו את השיחה הראשונה שלכם — כזו שבאמת יוצרת קוד עובד.</p>
+  <p class="docref">📖 התיעוד הרשמי לנושא הפרק: <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">Setup</a> · <a href="https://code.claude.com/docs/en/authentication" target="_blank" rel="noopener">Authentication</a> · אם משהו כאן לא תואם למה שאתם רואים — התיעוד קובע, ונשמח <a href="feedback.html">לשמוע</a>.</p>
 
   <h2>מה נלמד בפרק</h2>
   <ul class="checklist">
@@ -172,14 +173,16 @@ claude</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 1.1</span> התקנה ואימות</div>
     <p>התקינו את Claude Code לפי מערכת ההפעלה שלכם, וודאו ש‑<code>claude --version</code> מחזיר מספר גרסה. אחר כך הריצו <code>claude</code> בתיקייה ריקה והשלימו את ההתחברות.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span><code>claude --version</code> מדפיס מספר גרסה, ו‑<code>claude</code> בתיקייה ריקה פותח שורת קלט בלי לבקש התחברות שוב.</div>
     <details class="solution"><summary>הצצה לפתרון</summary>
-      <p>אם <code>claude --version</code> נכשל אחרי התקנה: פתחו טרמינל חדש. אם עדיין לא עובד ב‑npm — בדקו ש‑<code dir="ltr">npm bin -g</code> נמצא ב‑PATH שלכם. בהתקנת הסקריפט הרשמי זה מטופל אוטומטית.</p>
+      <p>אם <code>claude --version</code> נכשל אחרי התקנה: פתחו טרמינל חדש. אם עדיין לא עובד ב‑npm — בדקו שהתיקייה <code dir="ltr">$(npm prefix -g)/bin</code> נמצא ב‑PATH שלכם. בהתקנת הסקריפט הרשמי זה מטופל אוטומטית.</p>
     </details>
   </div>
 
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 1.2</span> הפרויקט הראשון שלכם</div>
     <p>בתיקייה חדשה, בקשו מ‑Claude לבנות "דף אישי" — עמוד HTML אחד עם השם שלכם, תחומי עניין וכפתור שמחליף צבע רקע. פתחו את התוצאה בדפדפן. ואז — וזה החלק החשוב — בקשו <strong>שינוי</strong>: "הוסף מצב כהה שנשמר גם אחרי רענון".</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>פותחים את הקובץ בדפדפן, מפעילים מצב כהה ומרעננים (<kbd>F5</kbd>) — העמוד נשאר כהה. סוגרים את הדפדפן ופותחים שוב — עדיין כהה.</div>
     <details class="solution"><summary>הצצה לפתרון</summary>
       <p>הנקודה בתרגיל: לראות ש‑Claude Code זוכר את ההקשר. בבקשת השינוי לא צריך להסביר לו שוב מה יש בקובץ — הוא קורא אותו בעצמו ועורך רק את מה שצריך. לשמירת המצב הוא כנראה ישתמש ב‑<code>localStorage</code>. אם לא — בקשו במפורש.</p>
     </details>
@@ -188,6 +191,7 @@ claude</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 1.3</span> עצירה באמצע</div>
     <p>תנו ל‑Claude משימה גדולה בכוונה ("בנה אתר שלם עם 5 עמודים...") ובאמצע העבודה לחצו <kbd>Esc</kbd>. שנו כיוון: "בעצם עמוד אחד מספיק, אבל תוסיף טופס יצירת קשר". שימו לב איך הוא מסתגל בלי להתחיל מאפס.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span><code>ls</code> בתיקייה מראה עמוד HTML אחד (ולא חמישה), ובו טופס יצירת קשר שעובד. אם נשארו קבצים מהכיוון הקודם — בקשו מ‑Claude לנקות אותם.</div>
     <details class="solution"><summary>הצצה לפתרון</summary>
       <p><kbd>Esc</kbd> הוא אחד הכלים החשובים ביותר בעבודה שוטפת: זול יותר לעצור ולכוון מחדש מאשר לתת ל‑Claude לסיים כיוון שגוי ואז לתקן. סוכן טוב = משוב מוקדם.</p>
     </details>

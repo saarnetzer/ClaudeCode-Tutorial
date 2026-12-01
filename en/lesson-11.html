@@ -33,6 +33,7 @@
   <span class="kicker">Lesson 11 of 13</span><span class="readtime">⏱ about 25 min</span>
   <h1>Fully autonomous agents — the Agent SDK and working principles</h1>
   <p class="lead">In this lesson we build our own agent in code with the Claude Agent SDK — the same engine that powers Claude Code itself — and learn the five principles that separate an autonomous agent that creates value from one that creates chaos.</p>
+  <p class="docref">📖 Official docs for this lesson: <a href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener">Agent SDK</a> · If anything here doesn't match what you see, the docs win — and we'd love to <a href="feedback.html">hear about it</a>.</p>
 
   <h2>What you'll learn</h2>
   <ul class="checklist">
@@ -164,6 +165,7 @@ const result = query({
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 11.1</span> Your first agent in code</div>
     <p>Run the TODO agent from the example (in whichever language suits you) on a real project. Then change the task to something of yours: generating a docs report, finding dead code, checking translation consistency. Follow the steps it chooses in the output.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>The script exits without an error, <code>TODO_REPORT.md</code> exists, and its item count roughly matches <code dir="ltr">grep -rn TODO . | wc -l</code>. The cost is printed at the end.</div>
     <details class="solution"><summary>If something gets stuck</summary>
       <p>Make sure the <code dir="ltr">ANTHROPIC_API_KEY</code> environment variable is set, and that allowedTools includes what the task truly requires (writing a report = needs Write). A "tool not allowed" error in the output is a precise hint at what's missing.</p>
     </details>
@@ -172,6 +174,7 @@ const result = query({
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 11.2</span> A custom tool + judgment</div>
     <p>Build a "project health checker" agent with one custom tool: <code dir="ltr">report_status(status, details)</code> that writes to a JSON file (or sends a real message — Telegram/Slack if you like). The task: "run tests and lint; report ok if all is well, and failed with details if not". Run it once on a healthy project and once on a broken one.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>On the healthy project your tool receives <code>ok</code>. On the broken one it receives <code>failed</code>, and the details name the actual failing test or lint error — not a generic description.</div>
     <details class="solution"><summary>What you're testing here</summary>
       <p>That the agent uses your tool <em>correctly</em>: once with ok, once with failed + real failure details. If it reports ok on a broken project — sharpen the prompt ("actually run and read the output; don't assume"). Welcome to agent engineering.</p>
     </details>
@@ -180,6 +183,7 @@ const result = query({
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 11.3</span> Capstone: the nightly agent</div>
     <p>Put it all together: build an agent that runs on a schedule (cron or scheduled GitHub Actions) once a day on one of your repos, performing a maintenance task of your choice end to end — on a separate branch, with tests as the feedback loop, maxTurns, a state file, and a PR as the deliverable. Let it run three nights and review the results.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>After three nights there are three PRs (or reports), their CI is green, <code dir="ltr">git log main</code> has no direct commit from the agent, total cost is within the cap you set, and you made a decision on each PR — merged, or rejected with a reason.</div>
     <details class="solution"><summary>Recommended frame</summary>
       <p>Take <code dir="ltr">nightly-deps.sh</code> from Lesson 10 as the skeleton and swap the task: dead-code cleanup, improving test coverage ("add one test to the least-covered file"), or docs updates. Walk the five principles as a checklist before the first run. After three nights you'll know exactly what to strengthen — and that's precisely the skill of an agent engineer.</p>
     </details>

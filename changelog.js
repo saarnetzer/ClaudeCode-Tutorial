@@ -4,6 +4,30 @@
    according to the page's <html lang>. */
 window.COURSE_CHANGELOG = [
   {
+    version: "4.1.0",
+    date: "2026-12-01",
+    title: "קריטריון הצלחה לכל תרגיל, ותיקוני דיוק מול התיעוד",
+    titleEn: "A success criterion for every exercise, and accuracy fixes against the docs",
+    changes: [
+      "🎯 לכל 39 התרגילים נוספה תיבת ״איך יודעים שהצלחתם״ — בדיקה שאתם מריצים בעצמכם (git status, ls, הרצת טסטים, רענון), בלי לסמוך על מה ש-Claude מדווח",
+      "🛠️ פרק 6: דוגמאות ה-Hooks תוקנו — הנתיב של הקובץ נקרא מה-JSON שמגיע ב-stdin (tool_input.file_path), כי המשתנה CLAUDE_FILE_PATHS לא קיים. נוסף הסבר על הקלט, על CLAUDE_PROJECT_DIR ועל stop_hook_active, וסקריפט PowerShell ל-Windows",
+      "פרק 2: תיאור מדויק של מצב Auto — קריאות ועריכות בתיקיית העבודה עוברות מיד, וכל השאר נבדק במסווג. המסווג הוא שיקול דעת, לא גבול קשיח",
+      "פרק 4: קיצור הסולמית להוספת זיכרון הוחלף בבקשה מפורשת ובפקודה /memory",
+      "🔒 פרק 9: אזהרה על חור נפוץ — כלל Read על ‎.env לא חוסם cat בטרמינל · תחביר הכללים עודכן ל-Bash(rm -rf *)",
+      "פרק 10: עבודה ב-GitHub Actions עם מנוי במקום מפתח API (claude setup-token), ותזכורת להזרקת פרומפט · פרק 5: פקודות ו-Skills התאחדו · פרק 1: תוקנה פקודת npm שהוסרה",
+      "📖 בראש כל פרק — קישור לעמוד התיעוד הרשמי של הנושא"
+    ],
+    changesEn: [
+      "🎯 All 39 exercises now have a \"How you know you succeeded\" box — a check you run yourself (git status, ls, running the tests, a refresh) instead of trusting what Claude reports",
+      "🛠️ Lesson 6: the hook examples are fixed — the file path is read from the JSON on stdin (tool_input.file_path), because there is no CLAUDE_FILE_PATHS variable. Added an explanation of the input, CLAUDE_PROJECT_DIR and stop_hook_active, plus a PowerShell script for Windows",
+      "Lesson 2: an accurate description of Auto mode — reads and edits in the working folder go straight through, everything else is reviewed by the classifier. The classifier is judgement, not a hard boundary",
+      "Lesson 4: the hash shortcut for adding memory is replaced by an explicit request and the /memory command",
+      "🔒 Lesson 9: a warning about a common hole — a Read rule on .env doesn't block cat in the terminal · rule syntax updated to Bash(rm -rf *)",
+      "Lesson 10: running GitHub Actions on a subscription instead of an API key (claude setup-token), plus a prompt-injection reminder · Lesson 5: commands and Skills have merged · Lesson 1: replaced an npm command that no longer exists",
+      "📖 At the top of every lesson — a link to the official docs page for the topic"
+    ]
+  },
+  {
     version: "4.0.0",
     date: "2026-11-22",
     title: "מדריך פתרון בעיות, התחלה בדפדפן, ובחירת מודל לעומק",

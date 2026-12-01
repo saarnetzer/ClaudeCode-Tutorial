@@ -33,6 +33,7 @@
   <span class="kicker">פרק 7 מתוך 13</span><span class="readtime">⏱ כ-25 דק'</span>
   <h1>MCP — מחברים את Claude לעולם</h1>
   <p class="lead">כבר מההתקנה, Claude Code יודע לעבוד עם קבצים וטרמינל. אבל מה עם דפדפן אמיתי? מסד נתונים? ה‑Slack של הצוות? פרוטוקול MCP הוא "שקע ה‑USB" שמחבר ל‑Claude כלים חדשים — ובפרק הזה נחבר כמה כאלה.</p>
+  <p class="docref">📖 התיעוד הרשמי לנושא הפרק: <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">MCP</a> · אם משהו כאן לא תואם למה שאתם רואים — התיעוד קובע, ונשמח <a href="feedback.html">לשמוע</a>.</p>
 
   <h2>מה נלמד בפרק</h2>
   <ul class="checklist">
@@ -83,6 +84,7 @@ claude mcp remove playwright</code></pre>
   <pre><code>כמה הזמנות נפתחו החודש לעומת חודש שעבר, בפילוח לפי עיר?
 תציג טבלה ותסביר מה בולט</code></pre>
   <p>‏Claude יכתוב את ה‑SQL, יריץ דרך השרת, ויפרש את התוצאות בעברית.</p>
+  <p class="docref">שרתי MCP מתעדכנים ומוחלפים מהר. השרת בדוגמה הוא שרת ייחוס ישן; במסד נתונים אמיתי עדיף לבחור שרת עדכני ומתוחזק מהספק או מהקהילה, ולבדוק שהוא עדיין פעיל לפני שמחברים.</p>
   <div class="callout danger">
     <span class="co-title">🛑 כלל הזהב: הרשאות מינימום</span>
     שימו לב שבדוגמה חיברנו משתמש <code dir="ltr">readonly_user</code>. לעולם אל תחברו סוכן למסד נתונים אמיתי עם הרשאות כתיבה "כי נוח". אותו עיקרון לכל שרת MCP: התקינו רק שרתים ממקור אמין, ותנו להם את ההרשאה המינימלית שמספיקה למשימה. כלי שהסוכן לא צריך — אל תחברו.
@@ -105,6 +107,7 @@ claude mcp add --scope project github -- npx -y @modelcontextprotocol/server-git
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 7.1</span> לולאת משוב ויזואלית</div>
     <p>חברו את שרת Playwright. פתחו את אחד הפרויקטים מהקורס ובקשו: "פתח את הדף בדפדפן, צלם מסך, ותקן שלוש בעיות עיצוב שאתה מזהה — אחרי כל תיקון צלם שוב וודא שהשתפר". צפו בלולאה עובדת.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span><code dir="ltr">claude mcp list</code> מציג את playwright כמחובר, יש לפחות שני צילומי מסך (לפני ואחרי), ו‑<code dir="ltr">git diff</code> מראה את שלושת התיקונים.</div>
     <details class="solution"><summary>מה אמור לקרות</summary>
       <p>‏Claude יפתח את הדף, יצלם, יזהה בעיות (יישור, צבעים, גלישת טקסט), יתקן בקוד ויצלם שוב להשוואה. אם הדף לא נטען — ודאו שהרצתם שרת מקומי או בקשו ממנו לפתוח את הקובץ ישירות (file://).</p>
     </details>
@@ -113,6 +116,7 @@ claude mcp add --scope project github -- npx -y @modelcontextprotocol/server-git
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 7.2</span> בדיקת קצה־לקצה אוטומטית</div>
     <p>המשך לתרגיל הקודם: בקשו מ‑Claude לכתוב תרחיש בדיקה מלא לאפליקציה שלכם (למשל למחשבון: "לחץ 7, +, 3, = וודא שמוצג 10") ולהריץ אותו דרך הדפדפן. אחר כך שברו משהו בכוונה בקוד ובקשו להריץ שוב — וודאו שהבדיקה תופסת את השבירה.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>הבדיקה עוברת על הקוד התקין; אחרי השבירה היא נכשלת ומצביעה על ההתנהגות השבורה; אחרי שמחזירים את הקוד (<code dir="ltr">git checkout</code>) — עוברת שוב.</div>
     <details class="solution"><summary>למה זה חשוב</summary>
       <p>בדיקות שהסוכן יכול להריץ בעצמו הן תנאי הכרחי לאוטונומיה: בלעדיהן אין לו דרך לדעת אם הצליח. "שברו ובדקו שנתפס" מוודא שהבדיקה אמיתית ולא תמיד־ירוקה.</p>
     </details>
@@ -121,6 +125,7 @@ claude mcp add --scope project github -- npx -y @modelcontextprotocol/server-git
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 7.3</span> שרת לבחירתכם</div>
     <p>בחרו שרת MCP אחד שרלוונטי לעבודה שלכם (GitHub? Notion? מסד נתונים של פרויקט צדדי?), חברו אותו ב‑scope המתאים, ובצעו איתו משימה אמיתית אחת. שאלו קודם את Claude: "אילו כלים אתה מקבל מהשרת הזה?"</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span><code dir="ltr">claude mcp list</code> מציג את השרת כמחובר, ואת תוצאת המשימה אפשר לאמת <em>מחוץ</em> ל‑Claude: ה‑issue באמת נוצר ב‑GitHub, הנתונים באמת תואמים את מה שבמסד, וכדומה.</div>
     <details class="solution"><summary>טיפ</summary>
       <p>השאלה "אילו כלים יש לך עכשיו?" היא דרך מצוינת להבין כל שרת חדש. ואם משהו לא עובד — <code dir="ltr">claude mcp list</code> מראה אם השרת בכלל הצליח להתחבר.</p>
     </details>

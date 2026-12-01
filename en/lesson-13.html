@@ -33,6 +33,7 @@
   <span class="kicker">Lesson 13 of 13 · The summit</span><span class="readtime">⏱ about 35 min</span>
   <h1>Agent squads across five industries — real-world examples</h1>
   <p class="lead">The patterns from Lesson 12 are a skeleton — now we put flesh on it. Five squads from five different worlds: development, content and marketing, data, operations, and customer service. For each: the roles, the chosen pattern and why, and downloadable agent files.</p>
+  <p class="docref">📖 Official docs for this lesson: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Subagents</a> · If anything here doesn't match what you see, the docs win — and we'd love to <a href="feedback.html">hear about it</a>.</p>
 
   <h2>What you'll learn</h2>
   <ul class="checklist">
@@ -191,6 +192,7 @@
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 13.1</span> Adopt a squad</div>
     <p>Pick the squad closest to your world out of the five, and implement a minimal version: three roles, on your real data or code. Run it end to end once.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>One end-to-end run finished on your real data, each of the three roles produced an output, and you can name one thing the squad did better or faster than you would have alone — or explain why not.</div>
     <details class="solution"><summary>Trimming tip</summary>
       <p>You can almost always merge the two middle roles in a first version (writer+editor, cleaner+analyst) — but never give up the separation between doer and critic. It is the first thing that proves its worth.</p>
     </details>
@@ -199,6 +201,7 @@
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 13.2</span> Design a squad for a new world</div>
     <p>Pick a field that did not appear in this lesson — law? education? real estate? music? — and design a squad on paper: the problem, 3–5 roles, tools and permissions for each, deliverable contracts, and the pattern (pipeline / orchestrator–workers / parallel) with reasoning. Then ask Claude to critique the design.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>There is a design document with every component (problem, roles, tools and permissions, output contracts, pattern and rationale), and Claude's critique gave you at least two comments that made you change the design.</div>
     <details class="solution"><summary>Lightning example: the legal world</summary>
       <p>A contract-review squad: clause-extractor splits into clauses → risk-flagger marks unusual clauses against the firm checklist → precedent-researcher finds accepted wording → summarizer writes a brief for the attorney. A pipeline; everyone read-only; the deliverable is always a draft for a human attorney — never advice to a client.</p>
     </details>
@@ -208,6 +211,7 @@
     <div class="ex-head"><span class="ex-badge">Exercise 13.3</span> Capstone: your squad, live</div>
     <p style="font-size:.9rem;color:var(--text2);margin:.2rem 0 .5rem">📋 Review criteria, an examiner agent that scores your work, and submission for feedback — on the <a href="capstone.html">capstone page</a>.</p>
     <p>Take the squad from 13.1 or 13.2 and make it real: full implementation of all roles, launched on a schedule or with one command, running on real tasks for a week. Keep a short journal: what worked, where handoffs broke, what you changed.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>The squad ran for a week on real tasks, the log has at least three entries, and the examiner agent on the capstone page scored the work against the criteria there — including what's missing.</div>
     <details class="solution"><summary>The success metric</summary>
       <p>Not "the squad is perfect" but "the squad is improving": if after a week you have an improvement list born from real runs — you are doing exactly the job of an agent engineer. That is the profession: build, measure, sharpen.</p>
     </details>

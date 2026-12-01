@@ -33,6 +33,7 @@
   <span class="kicker">פרק 4 מתוך 13</span><span class="readtime">⏱ כ-35 דק'</span>
   <h1>זיכרון והקשר: CLAUDE.md וניהול קונטקסט</h1>
   <p class="lead">ההבדל בין "Claude שעובד בסדר" ל"Claude שמרגיש כמו חבר צוות ותיק" הוא כמעט תמיד קובץ אחד קטן: CLAUDE.md. בפרק הזה נלמד ללמד את Claude את הפרויקט שלנו פעם אחת — ולשמור על השיחות חדות וממוקדות.</p>
+  <p class="docref">📖 התיעוד הרשמי לנושא הפרק: <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Memory</a> · אם משהו כאן לא תואם למה שאתם רואים — התיעוד קובע, ונשמח <a href="feedback.html">לשמוע</a>.</p>
 
   <h2>מה נלמד בפרק</h2>
   <ul class="checklist">
@@ -79,8 +80,13 @@
   </div>
 
   <h3>עדכון תוך כדי עבודה</h3>
-  <p>מצאתם את עצמכם מסבירים ל‑Claude משהו בפעם השנייה? זה סימן שהוא שייך לזיכרון. התחילו הודעה בסולמית <code>#</code> — ו‑Claude יציע להוסיף אותה לקובץ הזיכרון:</p>
-  <pre><code># תמיד להשתמש ב-axios ולא ב-fetch בפרויקט הזה</code></pre>
+  <p>מצאתם את עצמכם מסבירים ל‑Claude משהו בפעם השנייה? זה סימן שהוא שייך לזיכרון. יש שתי דרכים לשמור אותו:</p>
+  <ul>
+    <li><strong>לבקש במפורש</strong>, בשיחה עצמה:
+      <pre><code>תוסיף ל-CLAUDE.md: בפרויקט הזה תמיד משתמשים ב-axios ולא ב-fetch</code></pre>
+    </li>
+    <li><strong>הפקודה <code>/memory</code></strong> — מציגה את כל קובצי הזיכרון (של הפרויקט, האישי והגלובלי) ופותחת אותם לעריכה.</li>
+  </ul>
 
   <h3>שלוש רמות זיכרון</h3>
   <div class="table-scroll">
@@ -237,6 +243,7 @@ margin-inline-start במקום margin-left,
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 4.1</span> CLAUDE.md ראשון</div>
     <p>בפרויקט שעבדתם עליו בפרקים הקודמים, הריצו <code>/init</code>. קראו את הקובץ שנוצר, מחקו ממנו כל מה שמיותר, והוסיפו שני כללים אישיים שלכם (למשל: "טקסט למשתמש בעברית"). פתחו שיחה חדשה ובדקו שהכללים באמת חלים.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>בשיחה חדשה (אחרי <code>/clear</code>), בלי להזכיר את הכלל, מבקשים ״הוסף כפתור חדש״ — והטקסט על הכפתור יוצא בעברית.</div>
     <details class="solution"><summary>איך בודקים שזה עובד</summary>
       <p>אחרי <code>/clear</code>, בקשו משהו שהכלל אמור להשפיע עליו — למשל "הוסף כפתור חדש" — ובדקו שהטקסט יצא בעברית בלי שביקשתם. אם כן: הזיכרון עובד.</p>
     </details>
@@ -245,6 +252,7 @@ margin-inline-start במקום margin-left,
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 4.2</span> זיכרון גלובלי</div>
     <p>צרו קובץ <code dir="ltr">~/.claude/CLAUDE.md</code> עם 2–3 העדפות שנכונות לכם תמיד (שפה, סגנון תשובות, כלים אהובים). פתחו את Claude בשתי תיקיות שונות וודאו שההעדפות חלות בשתיהן.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>בשתי תיקיות שונות שואלים ״אילו העדפות אישיות שלי אתה מכיר?״ — ובשתיהן Claude מפרט את ההעדפות מהקובץ, ועונה בשפה שהגדרתם.</div>
     <details class="solution"><summary>דוגמה לתוכן</summary>
       <pre><code># העדפות אישיות
 - ענה לי בעברית, קוד באנגלית
@@ -256,6 +264,7 @@ margin-inline-start במקום margin-left,
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 4.3</span> העברת מקל בין שיחות</div>
     <p>התחילו משימה בת כמה שלבים (למשל: הוספת עמוד "אודות" + ניווט + עיצוב). באמצע, בקשו מ‑Claude לכתוב סיכום התקדמות ל‑<code>PROGRESS.md</code>. הריצו <code>/clear</code>, ואז: "קרא את PROGRESS.md והמשך מאיפה שעצרנו". ודאו שהוא באמת ממשיך נכון.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>אחרי <code>/clear</code>, Claude ממשיך בדיוק מהשלב הבא בלי לשאול ״מה עשינו?״, ולא משכפל עבודה — למשל, לא נוצר עמוד ״אודות״ שני.</div>
     <details class="solution"><summary>למה זה חשוב</summary>
       <p>הטכניקה הזאת — לשמור מצב בקבצים במקום בזיכרון השיחה — היא אבן יסוד של סוכנים אוטונומיים (פרק 11). סוכן שרץ שעות חייב "זיכרון חיצוני" ששורד איפוסי הקשר. ועכשיו אתם מתרגלים אותה בעצמכם.</p>
     </details>
