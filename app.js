@@ -262,7 +262,7 @@ var CC_TRACKS = {
     var results = document.getElementById('searchResults');
     if (input && results) {
       var index = null;
-      fetch('search-index.json').then(function (r) { return r.json(); })
+      fetch('search-index.json?v=0fa35b7').then(function (r) { return r.json(); })
         .then(function (d) { index = d; }).catch(function () {});
       function render(list, query) {
         results.innerHTML = '';
