@@ -4,6 +4,24 @@
    according to the page's <html lang>. */
 window.COURSE_CHANGELOG = [
   {
+    version: "4.2.0",
+    date: "2026-12-01",
+    title: "שני מסלולים: מתחילים ומתקדם",
+    titleEn: "Two tracks: beginner and advanced",
+    changes: [
+      "🌱 מסלול מתחילים (פרקים 1 עד 5, כשעתיים ורבע): עבודה יומיומית בטוחה עם Claude Code — עומד בפני עצמו, ויש לו תעודת סיום משלו",
+      "🚀 מסלול מתקדם (פרקים 6 עד 13): Hooks, ‏MCP, סוכני משנה, אבטחה, CI, ‏Agent SDK וצוותי סוכנים — עם בדיקה עצמית קצרה בראש פרק 6",
+      "📊 בעמוד הבית: התקדמות נפרדת לכל מסלול, ובכל פרק — תגית שמראה לאיזה מסלול הוא שייך",
+      "🎉 בסוף פרק 5: סיכום המסלול, המלצה לקרוא את סעיפי הסודות והזרקת הפרומפט בפרק האבטחה, והמשך למסלול המתקדם"
+    ],
+    changesEn: [
+      "🌱 Beginner track (Lessons 1–5, about 2¼ hours): confident everyday work with Claude Code — it stands on its own and has its own certificate",
+      "🚀 Advanced track (Lessons 6–13): hooks, MCP, subagents, security, CI, the Agent SDK and agent squads — with a short self-check at the top of Lesson 6",
+      "📊 On the home page: separate progress for each track, and on every lesson — a tag showing which track it belongs to",
+      "🎉 At the end of Lesson 5: a track wrap-up, a pointer to the secrets and prompt-injection sections of the security lesson, and the way into the advanced track"
+    ]
+  },
+  {
     version: "4.1.0",
     date: "2026-12-01",
     title: "קריטריון הצלחה לכל תרגיל, ותיקוני דיוק מול התיעוד",

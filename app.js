@@ -1,6 +1,12 @@
 /* Claude Code Course — shared behavior. Bilingual: strings switch on <html lang="en">. */
 var CC_EN = document.documentElement.lang === 'en';
 function ccT(he, en) { return CC_EN ? en : he; }
+/* The two learning tracks. Changing where the course splits only needs this list
+   (plus the track sections in index.html / en/index.html and the lesson kicker chips). */
+var CC_TRACKS = {
+  beginner: ['l01', 'l02', 'l03', 'l04', 'l05'],
+  advanced: ['l06', 'l07', 'l08', 'l09', 'l10', 'l11', 'l12', 'l13']
+};
 /* Claude Code Course — shared behavior: theme, copy buttons, progress tracking */
 (function () {
   var STORE_KEY = 'ccCourseDone';
@@ -142,6 +148,17 @@ function ccT(he, en) { return CC_EN ? en : he; }
           ? ccT('עוד לא התחלתם — פרק 1 מחכה לכם 👇', "You haven't started yet — Lesson 1 is waiting 👇")
           : ccT('השלמתם ', 'Completed ') + done.length + ccT(' מתוך ', ' of ') + TOTAL_LESSONS + ccT(' פרקים (', ' lessons (') + pct + '%)';
       }
+      /* per-track progress, shown under each track's heading */
+      document.querySelectorAll('.track-progress').forEach(function (el) {
+        var ids = CC_TRACKS[el.dataset.track] || [];
+        var n = ids.filter(function (id) { return done.indexOf(id) !== -1; }).length;
+        var p = ids.length ? Math.round(n / ids.length * 100) : 0;
+        el.innerHTML = '<div class="progress-outer"><div class="progress-inner"></div></div><span class="progress-label"></span>';
+        el.querySelector('.progress-inner').style.width = p + '%';
+        el.querySelector('.progress-label').textContent = n === ids.length
+          ? ccT('✔ המסלול הושלם', '✔ Track complete')
+          : n + ccT(' מתוך ', ' of ') + ids.length + ccT(' פרקים', ' lessons');
+      });
     }
   });
 })();
@@ -387,12 +404,32 @@ function ccT(he, en) { return CC_EN ? en : he; }
       }
     }
 
-    /* certificate when everything is complete */
+    /* certificate when everything is complete; a track certificate when only the beginner track is */
     var certRow = document.getElementById('certRow');
     var certBtn = document.getElementById('certBtn');
+    var beginnerDone = CC_TRACKS.beginner.every(function (id) { return done.indexOf(id) !== -1; });
+    var FULL = {
+      title: ccT('תעודת סיום', 'Certificate of Completion'),
+      line1: ccT('על השלמת קורס Claude Code בעברית', 'for completing the Claude Code course'),
+      line2: ccT('13 פרקים · מאפס ועד צוותי סוכנים אוטונומיים', '13 lessons · from zero to autonomous agent squads'),
+      file: 'claude-code-course-certificate.png', event: 'certificate-generated'
+    };
+    var BEGINNER = {
+      title: ccT('תעודת סיום מסלול', 'Track Certificate'),
+      line1: ccT('על השלמת מסלול המתחילים בקורס Claude Code', 'for completing the Claude Code beginner track'),
+      line2: ccT('פרקים 1 עד 5 · עבודה יומיומית בטוחה עם Claude Code', 'Lessons 1–5 · confident everyday work with Claude Code'),
+      file: 'claude-code-beginner-track-certificate.png', event: 'certificate-beginner-generated'
+    };
     if (certRow && certBtn && done.length >= TOTAL) {
       certRow.style.display = '';
-      certBtn.addEventListener('click', function () {
+      certBtn.addEventListener('click', function () { makeCertificate(FULL); });
+    } else if (certRow && certBtn && beginnerDone) {
+      certRow.style.display = '';
+      certBtn.textContent = ccT('🎓 סיימתם את מסלול המתחילים — הפיקו תעודה', '🎓 You finished the beginner track — get your certificate');
+      certBtn.addEventListener('click', function () { makeCertificate(BEGINNER); });
+    }
+
+    function makeCertificate(cert) {
         var name = prompt(ccT('איך לרשום את השם על התעודה?', 'What name should appear on the certificate?'));
         if (!name || !name.trim()) return;
         name = name.trim();
@@ -411,7 +448,7 @@ function ccT(he, en) { return CC_EN ? en : he; }
         x.fillText('\u2733', 800, 240);
         x.fillStyle = '#ece5dd';
         x.font = 'bold 84px "Segoe UI", "Heebo", sans-serif';
-        x.fillText(ccT('תעודת סיום', 'Certificate of Completion'), 800, 380);
+        x.fillText(cert.title, 800, 380);
         x.fillStyle = '#b3a99c';
         x.font = '38px "Segoe UI", sans-serif';
         x.fillText(ccT('מוענקת בזאת אל', 'Awarded to'), 800, 470);
@@ -420,10 +457,10 @@ function ccT(he, en) { return CC_EN ? en : he; }
         x.fillText(name, 800, 580);
         x.fillStyle = '#ece5dd';
         x.font = '40px "Segoe UI", sans-serif';
-        x.fillText(ccT('על השלמת קורס Claude Code בעברית', 'for completing the Claude Code course'), 800, 690);
+        x.fillText(cert.line1, 800, 690);
         x.fillStyle = '#b3a99c';
         x.font = '34px "Segoe UI", sans-serif';
-        x.fillText(ccT('13 פרקים · מאפס ועד צוותי סוכנים אוטונומיים', '13 lessons · from zero to autonomous agent squads'), 800, 755);
+        x.fillText(cert.line2, 800, 755);
         var d = new Date();
         var dateStr = d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear();
         x.fillText(dateStr + (version ? ccT(' · גרסת קורס ', ' · course version ') + version : ''), 800, 880);
@@ -432,13 +469,12 @@ function ccT(he, en) { return CC_EN ? en : he; }
         x.direction = 'ltr';
         x.fillText('saarnetzer.github.io/ClaudeCode-Tutorial', 800, 990);
         var a = document.createElement('a');
-        a.download = 'claude-code-course-certificate.png';
+        a.download = cert.file;
         a.href = c.toDataURL('image/png');
         a.click();
         if (window.goatcounter && window.goatcounter.count) {
-          window.goatcounter.count({ path: 'certificate-generated', title: 'Certificate generated', event: true });
+          window.goatcounter.count({ path: cert.event, title: 'Certificate generated: ' + cert.event, event: true });
         }
-      });
     }
   });
 })();

@@ -34,7 +34,7 @@
     <h1>From zero to <span class="grad">autonomous agent squads</span></h1>
     <p class="lead">A practical, step-by-step course on Claude Code — Anthropic's AI coding agent. From your very first install to agents that work for you on their own: plain explanations, real examples, and exercises in every lesson.</p>
     <div class="badges">
-      <span class="badge">🎯 13 hands-on lessons</span>
+      <span class="badge">🎯 13 lessons in two tracks</span>
       <span class="badge">⏱ about 6 hours in total</span>
       <span class="badge">🏋️ 39 exercises with solutions</span>
       <span class="badge">🤖 no prior AI knowledge needed</span>
@@ -77,7 +77,12 @@
 
   <section>
     <h2>Course contents</h2>
-    <div class="toc">
+    <div class="track" id="track-beginner">
+      <h3 class="track-title">🌱 Beginner track <span class="track-meta">Lessons 1–5 · about 2¼ hours</span></h3>
+      <p><strong>The goal:</strong> work with Claude Code confidently, every day — install and log in, write requests that get results, control permissions, use git as a safety net, teach Claude your project, and turn repeated tasks into a single command.</p>
+      <p class="track-for"><strong>For:</strong> anyone starting from zero, and anyone who wants a daily working tool — without automation or agents. The track stands on its own and has its own certificate.</p>
+      <div class="track-progress" data-track="beginner"></div>
+      <div class="toc">
       <a class="chapter" href="lesson-01.html" data-lesson="l01">
         <span class="num">1</span>
         <span><span class="ch-title">What is Claude Code? Install and first run</span>
@@ -108,6 +113,14 @@
         <span class="ch-desc">Turn repeated tasks into a one-word slash command, build skills Claude pulls in on its own, and package it all as a plugin.</span></span>
         <span class="ch-meta">~25 min</span>
       </a>
+      </div>
+    </div>
+    <div class="track" id="track-advanced">
+      <h3 class="track-title">🚀 Advanced track <span class="track-meta">Lessons 6–13 · about 3¾ hours</span></h3>
+      <p><strong>The goal:</strong> turn Claude into an agent that works even when you are not in front of it — automation with hooks, connecting outside tools through MCP, subagents, security, running in CI, building agents in code with the Agent SDK, and agent squads.</p>
+      <p class="track-for"><strong>Before you start:</strong> you have finished the beginner track, or you already use Claude Code regularly and know permission modes, CLAUDE.md and git. Not sure? Lesson 6 opens with a short self-check.</p>
+      <div class="track-progress" data-track="advanced"></div>
+      <div class="toc">
       <a class="chapter" href="lesson-06.html" data-lesson="l06">
         <span class="num">6</span>
         <span><span class="ch-title">Hooks — automating your workflow</span>
@@ -156,6 +169,7 @@
         <span class="ch-desc">A dev team, a magazine desk, a data team, a night-shift ops crew and a support team — with 100 downloadable agents.</span></span>
         <span class="ch-meta">~35 min</span>
       </a>
+      </div>
     </div>
   </section>
 
@@ -169,7 +183,7 @@
     <h2>How to get the most out of this course</h2>
     <ol>
       <li><strong>Do, don't just read.</strong> Every lesson has exercises — open a terminal next to the browser and actually run them. Skill is earned by doing.</li>
-      <li><strong>In order.</strong> The lessons build on each other: Lesson 13 assumes you've mastered everything before it.</li>
+      <li><strong>In order.</strong> The lessons build on each other. The beginner track (Lessons 1–5) stands on its own; the advanced track assumes you've mastered it.</li>
       <li><strong>Solutions only after trying.</strong> Every exercise has a hidden solution — peek only after a real attempt.</li>
       <li><strong>Track your progress.</strong> Each lesson ends with a "complete" button — it saves your progress in this browser.</li>
     </ol>
