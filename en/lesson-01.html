@@ -149,7 +149,7 @@ claude</code></pre>
   </ul>
   <p>After signing in you'll see an input line waiting. That's it — you're in. Try typing:</p>
   <pre><code>build a single HTML page named index.html with a simple tic-tac-toe game and nice styling</code></pre>
-  <p>Watch what happens: Claude shows you <strong>what it plans to do</strong>, and before every "risky" action (writing a file, running a command) it <strong>asks for approval</strong>. Approve, and watch the file appear before your eyes. Open <code>index.html</code> in a browser — you have a game.</p>
+  <p>Watch what happens: Claude shows you <strong>what it plans to do</strong>, and then does it. <strong>Whether it stops to ask for your approval depends on the permission mode.</strong> In Manual mode it asks before every file write and every command. In Auto mode, which is the starting mode in recent versions, edits inside the working folder happen straight away and only other actions are checked. For your first steps we recommend Manual, so you see every action: start Claude with <code dir="ltr">claude --permission-mode default</code>, approve, and watch the file appear before your eyes. All the modes are in the next lesson. Open <code>index.html</code> in a browser — you have a game.</p>
 
   <div class="callout tip">
     <span class="co-title">✅ Any language works</span>
@@ -226,7 +226,7 @@ claude</code></pre>
     <li>Claude Code is an agent: it reads, writes, runs and fixes — not just talks</li>
     <li>Installation is one command; sign in with a subscription or an API key</li>
     <li><kbd>Esc</kbd> stops, <code dir="ltr">--continue</code> resumes, <code>/exit</code> quits</li>
-    <li>Every significant action needs your approval — much more on that in the next lesson</li>
+    <li>What Claude does without asking depends on the permission mode: in Manual every edit and command waits for your approval, in Auto edits inside the working folder go straight through — much more on that in the next lesson</li>
   </ul>
 
   <div class="complete-row"><button id="completeBtn" data-lesson="l01"></button></div>
