@@ -4,6 +4,24 @@
    according to the page's <html lang>. */
 window.COURSE_CHANGELOG = [
   {
+    version: "4.2.1",
+    date: "2026-12-01",
+    title: "דיוקים בעקבות ביקורת חיצונית",
+    titleEn: "Accuracy fixes following an external review",
+    changes: [
+      "פרק 6: Hooks כבר לא מתוארים כרצים ״במאה אחוז מהמקרים״ — הם רצים בכל פעם כל עוד ההגדרה תקינה ותואמת לאירוע ולכלי",
+      "⚠️ פרק 6: אזהרה שסקריפט החסימה לדוגמה הוא הדגמה ולא מנגנון אבטחה מלא — רשימת ביטויים קל לעקוף, ו-Hooks הם שכבה אחת מתוך כמה",
+      "פרק 3: בתרגיל השחזור — תזכורת שנקודות השחזור מכסות רק עריכות של Claude, ו-git מכסה הכול",
+      "פרק 1: הוסרה שורה כפולה ברשימת הנושאים"
+    ],
+    changesEn: [
+      "Lesson 6: hooks are no longer described as running \"one hundred percent of the time\" — they run every time as long as they are set up correctly and match the event and the tool",
+      "⚠️ Lesson 6: a warning that the example blocking script is a demonstration, not a complete security mechanism — a pattern list is easy to get around, and hooks are one layer of several",
+      "Lesson 3: in the recovery exercise — a reminder that checkpoints only cover Claude's edits, while git covers everything",
+      "Lesson 1: removed a duplicated line from the topic list (Hebrew)"
+    ]
+  },
+  {
     version: "4.2.0",
     date: "2026-12-01",
     title: "שני מסלולים: מתחילים ומתקדם",
