@@ -70,13 +70,13 @@ for await (const message of result) {
   if (message.type === "assistant") {
     console.log(message.message.content);   // לראות את הסוכן "חושב"
   }
-  if (message.type === "result") {
+  if (message.type === "result" &amp;&amp; message.subtype === "success") {
     console.log("סיכום:", message.result);
     console.log("עלות ($):", message.total_cost_usd);
   }
 }</code></pre>
   <h3>Python</h3>
-  <pre><span class="pre-label">agent.py</span><code>import anyio
+  <pre><span class="pre-label">agent.py</span><code>import asyncio
 from claude_agent_sdk import query, ClaudeAgentOptions
 
 async def main():
@@ -90,7 +90,7 @@ async def main():
     ):
         print(message)
 
-anyio.run(main)</code></pre>
+asyncio.run(main())</code></pre>
   <p>הריצו — ותראו בפלט את הסוכן עובד: מחפש, קורא, כותב, ומחזיר תוצאה סופית עם עלות. <strong>זה סוכן אוטונומי אמיתי</strong>: נתתם מטרה, והוא בחר לבד את הצעדים.</p>
 
   <h2>כלי מותאם אישית</h2>
@@ -120,8 +120,12 @@ const result = query({
     allowedTools: ["Read", "Grep", "mcp__ops-tools__send_alert"],
     maxTurns: 30,
   },
-});</code></pre>
-  <p>שימו לב לתיאור הכלי — "השתמש רק לתקלות חמורות". כמו ב‑Skills וב‑subagents, התיאור הוא הממשק בין הכוונה שלכם לשיקול הדעת של הסוכן. ואם רוצים שליטה קשיחה יותר: ה‑SDK תומך גם ב‑hooks וב‑<code>canUseTool</code> — פונקציה שלכם שמאשרת או דוחה כל קריאת כלי בזמן אמת, בקוד.</p>
+});
+
+for await (const message of result) {   // query() runs only while you iterate it
+  if (message.type === "result" &amp;&amp; message.subtype === "success") console.log(message.result);
+}</code></pre>
+  <p>שימו לב לתיאור הכלי — "השתמש רק לתקלות חמורות". כמו ב‑Skills וב‑subagents, התיאור הוא הממשק בין הכוונה שלכם לשיקול הדעת של הסוכן. ואם רוצים שליטה קשיחה יותר: ה‑SDK תומך גם ב‑hooks וב‑<code>canUseTool</code> — פונקציה שלכם שמחליטה, בקוד, על כל קריאת כלי שהייתה אמורה לעצור לבקשת אישור (קריאות שכבר מאושרות בכללים לא מגיעות אליה; כדי לבדוק <em>כל</em> קריאה, השתמשו ב‑hook של PreToolUse).</p>
 
   <h2>חמשת עקרונות האוטונומיה הבטוחה</h2>
   <p>כל מה שלמדתם בקורס מתנקז לחמישה עקרונות. סוכן שעומד בכולם — אפשר באמת לשחרר:</p>
@@ -143,17 +147,18 @@ const result = query({
 
   <div class="callout tip">
     <span class="co-title">✅ להגדיר תנאי סיום, לא רק משימה</span>
-    הפקודה <code>/goal</code> הופכת את העיקרון הראשון לפקודה: אתם מגדירים <strong>תנאי</strong>, ו‑Claude ממשיך לעבוד על פני תורים עד שהוא מתקיים. למשל <code dir="ltr">/goal כל הטסטים עוברים ו-lint נקי</code>. ההבדל מ״תתקן את הטסטים״ הוא שהסוכן לא מחליט לבד מתי סיים — יש קריטריון חיצוני. לביטול: <code dir="ltr">/goal clear</code>.
+    הפקודה <code>/goal</code> הופכת את העיקרון הראשון לפקודה: אתם מגדירים <strong>תנאי</strong>, ו‑Claude ממשיך לעבוד על פני תורים עד שהוא מתקיים. למשל <code dir="ltr">/goal כל הטסטים עוברים ו-lint נקי</code>. ההבדל מ״תתקן את הטסטים״: אחרי כל תור, מודל קטן ומהיר בודק את התנאי מול מה שקרה בשיחה ומחליט אם להמשיך — כך שלא Claude עצמו מכריז ״סיימתי״. שימו לב: הבודק לא מריץ פקודות ולא קורא קבצים בעצמו, ולכן נסחו תנאי ש‑Claude יוכיח בשיחה (למשל: ״הרצת הטסטים מראה 0 כשלים״). לביטול: <code dir="ltr">/goal clear</code>.
   </div>
 
   <h2>להריץ שוב ושוב: ‏/loop ומשימות מתוזמנות</h2>
   <p>סוכן אוטונומי הוא לא רק סוכן שעובד לבד — הוא גם סוכן שחוזר לעבוד בלי שתזכירו לו. יש לזה שתי דרכים, ושתיהן לא דורשות קוד.</p>
   <p><strong>בתוך שיחה פתוחה</strong> — הפקודה <code>/loop</code> מריצה פרומפט שוב ושוב:</p>
-  <pre><code># כל חמש דקות, עד שתעצרו:
+  <pre><code># כל חמש דקות, עד שתבקשו מ-Claude לבטל:
 /loop 5m תבדוק אם ה-deploy הסתיים
 
 # בלי מרווח — Claude קובע בעצמו את הקצב לפי המשימה:
 /loop תעבור על הלוגים ותדווח רק אם משהו חדש נשבר</code></pre>
+  <p>איך עוצרים: לולאה עם מרווח קבוע לא נעצרת ב‑<kbd>Esc</kbd> או ב‑<kbd>Ctrl+C</kbd> — מבקשים מ‑Claude לבטל אותה (״תבטל את לולאת בדיקת ה‑deploy״). לולאה בקצב עצמי עוצרים ב‑<kbd>Esc</kbd> על שורת קלט ריקה בזמן שהיא ממתינה. לולאה שלא ביטלתם מסתיימת אחרי 30 יום.</p>
   <p>זה הכלי לכל מה שהוא ״תשמור על זה בעין״: המתנה ל‑CI, מעקב אחרי תהליך ארוך, בדיקה חוזרת של מצב חיצוני.</p>
   <p><strong>בלי שיחה פתוחה</strong> — שם נכנסות המשימות המתוזמנות, ואת הצורה הבסיסית שלהן כבר ראיתם: <code dir="ltr">claude -p</code> בתוך cron או ב‑GitHub Actions, מ<a href="lesson-10.html">פרק 10</a>. אותו רעיון קיים גם כמשימות מתוזמנות בענן, שרצות בלי שהמחשב שלכם דלוק בכלל.</p>
   <div class="callout tip">

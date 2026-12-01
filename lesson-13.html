@@ -153,7 +153,7 @@ tools: Read, Edit
     <tr><td><a href="agents/ops/watcher.md" download><code dir="ltr">watcher</code></a> — צופה</td><td>Read, Grep (לוגים), MCP לניטור</td><td>רשימת חריגות עם חומרה: info / warn / critical</td></tr>
     <tr><td><a href="agents/ops/diagnoser.md" download><code dir="ltr">diagnoser</code></a> — מאבחן</td><td>קריאה בלבד + Bash מוגבל</td><td>אבחנה: סיבה משוערת + ראיות + "בטוח לתיקון אוטומטי? כן/לא"</td></tr>
     <tr><td><a href="agents/ops/fixer.md" download><code dir="ltr">fixer</code></a> — מתקן</td><td>מוגבלים לרשימת תיקונים מאושרת</td><td>תיקון + קומיט על ענף + אימות שהתקלה נעלמה</td></tr>
-    <tr><td><a href="agents/ops/reporter.md" download><code dir="ltr">reporter</code></a> — מדווח</td><td>כלי mcp‏ send_alert (פרק 11)</td><td>critical ← התראה מיידית; השאר ← סיכום בוקר</td></tr>
+    <tr><td><a href="agents/ops/reporter.md" download><code dir="ltr">reporter</code></a> — מדווח</td><td>כלי התראה — למשל <code dir="ltr">send_alert</code> מפרק 11, כשהצוות רץ באפליקציית SDK שרושמת אותו (בתוך Claude Code רגיל: שרת MCP אמיתי של Slack או מייל)</td><td>critical ← התראה מיידית; השאר ← סיכום בוקר</td></tr>
   </table>
   </div>
   <p><strong>הלקח מהעולם הזה:</strong> שדה "בטוח לתיקון אוטומטי?" בחוזה של המאבחן הוא נקודת ההכרעה כולה: fixer מטפל רק ב"כן", וכל "לא" עולה לבן אדם. הצוות אוטונומי בדיוק עד גבול הסיכון — ולא צעד אחד מעבר.</p>

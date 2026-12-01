@@ -59,14 +59,14 @@
   <table>
     <tr><th>Event</th><th>When it runs</th><th>Typical use</th></tr>
     <tr><td><code>PreToolUse</code></td><td>Before a tool runs (edit, command...)</td><td>Blocking forbidden actions</td></tr>
-    <tr><td><code>PostToolUse</code></td><td>After a tool ran successfully</td><td>Format, lint, automatic checks</td></tr>
+    <tr><td><code>PostToolUse</code></td><td>After a tool ran successfully (a failed call has its own event: <code>PostToolUseFailure</code>)</td><td>Format, lint, automatic checks</td></tr>
     <tr><td><code>UserPromptSubmit</code></td><td>When you send a message</td><td>Injecting context, validating requests</td></tr>
     <tr><td><code>Stop</code></td><td>When Claude finishes responding</td><td>Notification, "are you really done?" checks</td></tr>
     <tr><td><code>Notification</code></td><td>When Claude waits for approval</td><td>Sound/message when you're needed</td></tr>
   </table>
   </div>
   <p>These five are the ones you'll actually use, but the full list is far longer — there's an event for almost everything that happens in a session. Particularly useful as you go further: <code>SessionStart</code> (at the start of a session, for injecting context), <code>SubagentStop</code> (when a subagent finishes) and <code>PreCompact</code> (before the context is compacted). The full list is in the <a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">Hooks documentation</a>.</p>
-  <p>The settings live in <code dir="ltr">.claude/settings.json</code> (per project, shared with the team) or <code dir="ltr">~/.claude/settings.json</code> (personal). The convenient way to start: the <code>/hooks</code> command inside Claude Code, which walks you through interactively.</p>
+  <p>The settings live in <code dir="ltr">.claude/settings.json</code> (per project, shared with the team) or <code dir="ltr">~/.claude/settings.json</code> (personal). To see which hooks are configured right now and in which file, run <code>/hooks</code> inside Claude Code. And you can simply ask Claude to write the configuration for you.</p>
 
   <figure class="ccdiag">
     <svg viewBox="0 0 540 380" role="img" aria-label="The path of a turn and its hook points: UserPromptSubmit before planning, PreToolUse before a tool, PostToolUse after it, and Stop at the end of the turn"><defs><marker id="ccah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="d-head"/></marker></defs><defs><marker id="ccah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="d-head-accent"/></marker></defs><rect x="40" y="12" width="230" height="44" rx="9" class="d-box"/><text x="155" y="39" class="d-label" text-anchor="middle">The message you send</text><rect x="40" y="90" width="230" height="44" rx="9" class="d-box"/><text x="155" y="117" class="d-label" text-anchor="middle">Claude plans</text><rect x="40" y="168" width="230" height="44" rx="9" class="d-box"/><text x="155" y="195" class="d-label" text-anchor="middle">A tool runs (edit, command)</text><rect x="40" y="246" width="230" height="44" rx="9" class="d-box"/><text x="155" y="273" class="d-label" text-anchor="middle">Claude continues</text><rect x="40" y="324" width="230" height="44" rx="9" class="d-box"/><text x="155" y="351" class="d-label" text-anchor="middle">End of the turn</text><line x1="155" y1="56" x2="155" y2="83" class="d-arrow" marker-end="url(#ccah)"/><line x1="155" y1="69" x2="294" y2="69" class="d-arrow" stroke-dasharray="3 3"/><rect x="294" y="54" width="196" height="30" rx="15" class="d-box-accent"/><text x="392" y="68" class="d-label" text-anchor="middle" font-size="11">UserPromptSubmit</text><text x="392" y="80" class="d-sub" text-anchor="middle" font-size="10">Inject context, validate</text><line x1="155" y1="134" x2="155" y2="161" class="d-arrow" marker-end="url(#ccah)"/><line x1="155" y1="147" x2="294" y2="147" class="d-arrow" stroke-dasharray="3 3"/><rect x="294" y="132" width="196" height="30" rx="15" class="d-box-accent"/><text x="392" y="146" class="d-label" text-anchor="middle" font-size="11">PreToolUse</text><text x="392" y="158" class="d-sub" text-anchor="middle" font-size="10">Can block the action</text><line x1="155" y1="212" x2="155" y2="239" class="d-arrow" marker-end="url(#ccah)"/><line x1="155" y1="225" x2="294" y2="225" class="d-arrow" stroke-dasharray="3 3"/><rect x="294" y="210" width="196" height="30" rx="15" class="d-box-accent"/><text x="392" y="224" class="d-label" text-anchor="middle" font-size="11">PostToolUse</text><text x="392" y="236" class="d-sub" text-anchor="middle" font-size="10">Format, lint, log</text><line x1="155" y1="290" x2="155" y2="317" class="d-arrow" marker-end="url(#ccah)"/><line x1="155" y1="303" x2="294" y2="303" class="d-arrow" stroke-dasharray="3 3"/><rect x="294" y="288" width="196" height="30" rx="15" class="d-box-accent"/><text x="392" y="302" class="d-label" text-anchor="middle" font-size="11">Stop</text><text x="392" y="314" class="d-sub" text-anchor="middle" font-size="10">Notify, or nudge to continue</text></svg>
@@ -124,7 +124,7 @@ sys.exit(0)</code></pre>
       {
         "matcher": "Bash",
         "hooks": [
-          { "type": "command", "command": "python3 .claude/hooks/guard.py" }
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"" }
         ]
       }
     ]
@@ -154,7 +154,7 @@ sys.exit(0)</code></pre>
     "Notification": [
       {
         "hooks": [
-          { "type": "command", "command": "powershell -c [console]::beep(800,300)" }
+          { "type": "command", "command": "[console]::beep(800,300)", "shell": "powershell" }
         ]
       }
     ]
@@ -208,7 +208,7 @@ Add-Content -Path "$env:CLAUDE_PROJECT_DIR\.claude\edits.log" -Value $line</code
     <p>Define a Stop hook that runs the project's tests when Claude finishes responding, and writes the result to a file. Upgrade: think (and check the <code>/hooks</code> docs) how a Stop hook can send Claude back to work when tests fail.</p>
     <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>Break a test on purpose and give Claude a small task. It doesn't end its turn while the tests are red — it keeps going and fixes them — and the results file ends with a green run. It also doesn't get stuck in an endless loop.</div>
     <details class="solution"><summary>Solution direction</summary>
-      <p>A Stop hook that exits with code 2 and explains on stderr ("tests failed, fix before finishing") sends Claude back to work. Beware infinite loops: the JSON the hook receives includes a <code dir="ltr">stop_hook_active</code> field, which is <code>true</code> when Claude is already continuing because of an earlier Stop hook. Check it so you don't block again and again on a problem that won't resolve (Claude Code also stops on its own after a number of consecutive continuations). This pattern, "you're not done until the checks are green", is one of the strongest autonomy engines.</p>
+      <p>A Stop hook that exits with code 2 and explains on stderr ("tests failed, fix before finishing") sends Claude back to work. Beware infinite loops: the JSON the hook receives includes a <code dir="ltr">stop_hook_active</code> field, which is <code>true</code> when Claude is already continuing because of an earlier Stop hook. Check it so you don't block again and again on a problem that won't resolve (after eight consecutive blocks with no tool call from Claude in between, Claude Code overrides the hook and stops). This pattern, "you're not done until the checks are green", is one of the strongest autonomy engines.</p>
     </details>
   </div>
 

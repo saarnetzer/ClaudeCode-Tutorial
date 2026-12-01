@@ -62,10 +62,10 @@
 claude mcp get playwright # פרטי שרת
 claude mcp remove playwright</code></pre>
 
-  <h2>שרת שני: שירות מרוחק (Notion, Sentry, Asana...)</h2>
+  <h2>שרת שני: שירות מרוחק (Notion, Sentry...)</h2>
   <p>עד כאן חיברנו שרת שרץ אצלכם במחשב. אבל רוב השירותים שאתם כבר עובדים איתם מציעים שרת MCP <strong>מרוחק</strong>, שאין מה להתקין בשבילו — רק כתובת:</p>
   <pre><code>claude mcp add --transport http notion https://mcp.notion.com/mcp</code></pre>
-  <p>בפעם הראשונה Claude יפתח לכם דפדפן כדי להתחבר לחשבון (OAuth) — בדיוק כמו חיבור אפליקציה רגילה. מאותו רגע אפשר לבקש דברים כמו ״תקרא את מסמך האפיון ב‑Notion ותבנה לפיו שלד קוד״.</p>
+  <p>כדי להתחבר לחשבון (OAuth), הריצו <code>/mcp</code> בתוך Claude Code ובחרו את השרת — ייפתח דפדפן להתחברות, בדיוק כמו חיבור אפליקציה רגילה. מאותו רגע אפשר לבקש דברים כמו ״תקרא את מסמך האפיון ב‑Notion ותבנה לפיו שלד קוד״.</p>
   <div class="table-scroll">
   <table>
     <tr><th>סוג שרת</th><th>איך מחברים</th><th>מתי</th></tr>
@@ -79,12 +79,13 @@ claude mcp remove playwright</code></pre>
   </div>
 
   <h2>שרת שלישי: מסד נתונים</h2>
-  <pre><code>claude mcp add db -- npx -y @modelcontextprotocol/server-postgres "postgresql://readonly_user:pass@localhost:5432/shop"</code></pre>
+  <pre><code>claude mcp add --transport stdio db -- npx -y @bytebase/dbhub \
+  --dsn "postgresql://readonly_user:pass@localhost:5432/shop"</code></pre>
   <p>ואז בשיחה:</p>
   <pre><code>כמה הזמנות נפתחו החודש לעומת חודש שעבר, בפילוח לפי עיר?
 תציג טבלה ותסביר מה בולט</code></pre>
   <p>‏Claude יכתוב את ה‑SQL, יריץ דרך השרת, ויפרש את התוצאות בעברית.</p>
-  <p class="docref">שרתי MCP מתעדכנים ומוחלפים מהר. השרת בדוגמה הוא שרת ייחוס ישן; במסד נתונים אמיתי עדיף לבחור שרת עדכני ומתוחזק מהספק או מהקהילה, ולבדוק שהוא עדיין פעיל לפני שמחברים.</p>
+  <p class="docref">הדוגמה משתמשת ב‑DBHub, כמו בתיעוד הרשמי. שרתי MCP מתעדכנים ומוחלפים מהר: שרתי ה״ייחוס״ הישנים (למשל <code dir="ltr">@modelcontextprotocol/server-postgres</code>) הועברו לארכיון ואין להשתמש בהם. לפני שמחברים שרת — בדקו שהוא עדיין מתוחזק.</p>
   <div class="callout danger">
     <span class="co-title">🛑 כלל הזהב: הרשאות מינימום</span>
     שימו לב שבדוגמה חיברנו משתמש <code dir="ltr">readonly_user</code>. לעולם אל תחברו סוכן למסד נתונים אמיתי עם הרשאות כתיבה "כי נוח". אותו עיקרון לכל שרת MCP: התקינו רק שרתים ממקור אמין, ותנו להם את ההרשאה המינימלית שמספיקה למשימה. כלי שהסוכן לא צריך — אל תחברו.
@@ -99,8 +100,14 @@ claude mcp remove playwright</code></pre>
     <tr><td><code>user</code></td><td>הגדרות המשתמש שלכם</td><td>אתם, בכל הפרויקטים</td></tr>
   </table>
   </div>
-  <pre><code># שרת שכל הצוות יקבל אוטומטית:
-claude mcp add --scope project github -- npx -y @modelcontextprotocol/server-github</code></pre>
+  <pre><code># שרת שכל הצוות יקבל אוטומטית (נשמר ב-.mcp.json):
+claude mcp add --scope project --transport http notion https://mcp.notion.com/mcp</code></pre>
+  <div class="callout warn">
+    <span class="co-title">⚠️ בלי טוקנים ב‑.mcp.json</span>
+    הקובץ <code dir="ltr">.mcp.json</code> נכנס ל‑git, ולכן אסור לשים בו מפתחות. שרת שצריך טוקן — למשל השרת הרשמי של GitHub — מחברים ב‑scope אישי:
+    <pre><code>claude mcp add --scope user --transport http github https://api.githubcopilot.com/mcp/ \
+  --header "Authorization: Bearer YOUR_GITHUB_PAT"</code></pre>
+  </div>
   <p>קובץ <code dir="ltr">.mcp.json</code> בריפו הוא עוד לבנה בתשתית הצוותית: מי שמשכפל את הפרויקט מקבל לא רק קוד, אלא גם את כל הכלים שהסוכן צריך כדי לעבוד עליו.</p>
 
   <h2>תרגילים</h2>

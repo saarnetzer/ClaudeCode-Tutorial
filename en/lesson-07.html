@@ -62,10 +62,10 @@ with sample data, submit, and screenshot the result. if something is broken - fi
 claude mcp get playwright # server details
 claude mcp remove playwright</code></pre>
 
-  <h2>Second server: a remote service (Notion, Sentry, Asana...)</h2>
+  <h2>Second server: a remote service (Notion, Sentry...)</h2>
   <p>So far we connected a server that runs on your own machine. But most services you already use offer a <strong>remote</strong> MCP server, with nothing to install — just an address:</p>
   <pre><code>claude mcp add --transport http notion https://mcp.notion.com/mcp</code></pre>
-  <p>The first time, Claude opens a browser so you can sign in to the account (OAuth) — exactly like connecting any other app. From then on you can ask things like "read the spec document in Notion and scaffold the code from it".</p>
+  <p>To sign in to the account (OAuth), run <code>/mcp</code> inside Claude Code and pick the server — a browser opens for the login, exactly like connecting any other app. From then on you can ask things like "read the spec document in Notion and scaffold the code from it".</p>
   <div class="table-scroll">
   <table>
     <tr><th>Server type</th><th>How you connect it</th><th>When</th></tr>
@@ -79,12 +79,13 @@ claude mcp remove playwright</code></pre>
   </div>
 
   <h2>Third server: a database</h2>
-  <pre><code>claude mcp add db -- npx -y @modelcontextprotocol/server-postgres "postgresql://readonly_user:pass@localhost:5432/shop"</code></pre>
+  <pre><code>claude mcp add --transport stdio db -- npx -y @bytebase/dbhub \
+  --dsn "postgresql://readonly_user:pass@localhost:5432/shop"</code></pre>
   <p>Then in conversation:</p>
   <pre><code>how many orders were opened this month versus last month, broken down by city?
 show a table and explain what stands out</code></pre>
   <p>Claude writes the SQL, runs it through the server, and interprets the results for you.</p>
-  <p class="docref">MCP servers get updated and replaced quickly. The server in this example is an older reference server; for a real database, prefer a current, maintained server from the vendor or the community, and check it is still active before you connect it.</p>
+  <p class="docref">This example uses DBHub, as the official docs do. MCP servers get updated and replaced quickly: the old "reference" servers (such as <code dir="ltr">@modelcontextprotocol/server-postgres</code>) have been archived and shouldn't be used. Before you connect a server, check that it is still maintained.</p>
   <div class="callout danger">
     <span class="co-title">🛑 The golden rule: least privilege</span>
     Notice we connected a <code dir="ltr">readonly_user</code> in the example. Never connect an agent to a real database with write permissions "because it's convenient". Same principle for any MCP server: install only servers from trusted sources, and give them the minimal permission that suffices for the task. A tool the agent doesn't need — don't connect.
@@ -99,8 +100,14 @@ show a table and explain what stands out</code></pre>
     <tr><td><code>user</code></td><td>Your user settings</td><td>You, in all projects</td></tr>
   </table>
   </div>
-  <pre><code># a server the whole team gets automatically:
-claude mcp add --scope project github -- npx -y @modelcontextprotocol/server-github</code></pre>
+  <pre><code># a server the whole team gets automatically (saved in .mcp.json):
+claude mcp add --scope project --transport http notion https://mcp.notion.com/mcp</code></pre>
+  <div class="callout warn">
+    <span class="co-title">⚠️ No tokens in .mcp.json</span>
+    <code dir="ltr">.mcp.json</code> goes into git, so it must never hold keys. A server that needs a token — such as GitHub's official server — is added with a personal scope:
+    <pre><code>claude mcp add --scope user --transport http github https://api.githubcopilot.com/mcp/ \
+  --header "Authorization: Bearer YOUR_GITHUB_PAT"</code></pre>
+  </div>
   <p>A <code dir="ltr">.mcp.json</code> in the repo is another brick of team infrastructure: whoever clones the project gets not only code, but every tool the agent needs to work on it.</p>
 
   <h2>Exercises</h2>
