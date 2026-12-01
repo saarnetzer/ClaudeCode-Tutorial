@@ -18,8 +18,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Version asset URLs so browsers load fresh files after each deploy
+        run: bash .github/scripts/cache-bust.sh "${GITHUB_SHA::7}"
       - name: Publish to gh-pages branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -am "Deploy ${GITHUB_SHA::7} with versioned asset URLs"
           git push --force origin HEAD:gh-pages
