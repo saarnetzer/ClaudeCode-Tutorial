@@ -59,14 +59,14 @@
   <table>
     <tr><th>אירוע</th><th>מתי רץ</th><th>שימוש טיפוסי</th></tr>
     <tr><td><code>PreToolUse</code></td><td>לפני שכלי מופעל (עריכה, פקודה...)</td><td>חסימת פעולות אסורות</td></tr>
-    <tr><td><code>PostToolUse</code></td><td>אחרי שכלי הופעל בהצלחה</td><td>פורמט, lint, בדיקות אוטומטיות</td></tr>
+    <tr><td><code>PostToolUse</code></td><td>אחרי שכלי הופעל בהצלחה (לכלי שנכשל יש אירוע נפרד: <code>PostToolUseFailure</code>)</td><td>פורמט, lint, בדיקות אוטומטיות</td></tr>
     <tr><td><code>UserPromptSubmit</code></td><td>כששולחים הודעה</td><td>הזרקת הקשר, ולידציה של בקשות</td></tr>
     <tr><td><code>Stop</code></td><td>כש‑Claude מסיים לענות</td><td>התראה, בדיקת "באמת סיימת?"</td></tr>
     <tr><td><code>Notification</code></td><td>כש‑Claude ממתין לאישור</td><td>צליל/הודעה כשצריך אתכם</td></tr>
   </table>
   </div>
   <p>אלו החמישה שתשתמשו בהם בפועל, אבל הרשימה המלאה ארוכה בהרבה — יש אירוע כמעט לכל דבר שקורה בשיחה. שימושיים במיוחד כשתתקדמו: <code>SessionStart</code> (בתחילת שיחה — להזרקת הקשר), <code>SubagentStop</code> (כשסוכן משנה מסיים) ו‑<code>PreCompact</code> (לפני כיווץ ההקשר). את הרשימה המלאה תמצאו ב<a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">תיעוד ה‑Hooks</a>.</p>
-  <p>ההגדרות יושבות ב‑<code dir="ltr">.claude/settings.json</code> (לפרויקט, משותף בצוות) או <code dir="ltr">~/.claude/settings.json</code> (אישי). הדרך הנוחה להתחיל: הפקודה <code>/hooks</code> בתוך Claude Code, שמדריכה אתכם אינטראקטיבית.</p>
+  <p>ההגדרות יושבות ב‑<code dir="ltr">.claude/settings.json</code> (לפרויקט, משותף בצוות) או <code dir="ltr">~/.claude/settings.json</code> (אישי). כדי לראות אילו Hooks מוגדרים כרגע ומאיזה קובץ, הריצו <code>/hooks</code> בתוך Claude Code. ואפשר פשוט לבקש מ‑Claude לכתוב את ההגדרה בשבילכם.</p>
 
   <figure class="ccdiag">
     <svg viewBox="0 0 540 380" role="img" aria-label="מסלול התור ונקודות ה-Hooks: UserPromptSubmit לפני התכנון, PreToolUse לפני כלי, PostToolUse אחריו, ו-Stop בסוף התור"><defs><marker id="ccah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="d-head"/></marker></defs><defs><marker id="ccah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="d-head-accent"/></marker></defs><rect x="40" y="12" width="230" height="44" rx="9" class="d-box"/><text x="155" y="39" class="d-label" text-anchor="middle">ההודעה שאתם שולחים</text><rect x="40" y="90" width="230" height="44" rx="9" class="d-box"/><text x="155" y="117" class="d-label" text-anchor="middle">Claude מתכנן</text><rect x="40" y="168" width="230" height="44" rx="9" class="d-box"/><text x="155" y="195" class="d-label" text-anchor="middle">הפעלת כלי (עריכה, פקודה)</text><rect x="40" y="246" width="230" height="44" rx="9" class="d-box"/><text x="155" y="273" class="d-label" text-anchor="middle">Claude ממשיך</text><rect x="40" y="324" width="230" height="44" rx="9" class="d-box"/><text x="155" y="351" class="d-label" text-anchor="middle">סוף התור</text><line x1="155" y1="56" x2="155" y2="83" class="d-arrow" marker-end="url(#ccah)"/><line x1="155" y1="69" x2="294" y2="69" class="d-arrow" stroke-dasharray="3 3"/><rect x="294" y="54" width="196" height="30" rx="15" class="d-box-accent"/><text x="392" y="68" class="d-label" text-anchor="middle" font-size="11">UserPromptSubmit</text><text x="392" y="80" class="d-sub" text-anchor="middle" font-size="10">הזרקת הקשר, ולידציה</text><line x1="155" y1="134" x2="155" y2="161" class="d-arrow" marker-end="url(#ccah)"/><line x1="155" y1="147" x2="294" y2="147" class="d-arrow" stroke-dasharray="3 3"/><rect x="294" y="132" width="196" height="30" rx="15" class="d-box-accent"/><text x="392" y="146" class="d-label" text-anchor="middle" font-size="11">PreToolUse</text><text x="392" y="158" class="d-sub" text-anchor="middle" font-size="10">יכול לחסום את הפעולה</text><line x1="155" y1="212" x2="155" y2="239" class="d-arrow" marker-end="url(#ccah)"/><line x1="155" y1="225" x2="294" y2="225" class="d-arrow" stroke-dasharray="3 3"/><rect x="294" y="210" width="196" height="30" rx="15" class="d-box-accent"/><text x="392" y="224" class="d-label" text-anchor="middle" font-size="11">PostToolUse</text><text x="392" y="236" class="d-sub" text-anchor="middle" font-size="10">פורמט, lint, לוג</text><line x1="155" y1="290" x2="155" y2="317" class="d-arrow" marker-end="url(#ccah)"/><line x1="155" y1="303" x2="294" y2="303" class="d-arrow" stroke-dasharray="3 3"/><rect x="294" y="288" width="196" height="30" rx="15" class="d-box-accent"/><text x="392" y="302" class="d-label" text-anchor="middle" font-size="11">Stop</text><text x="392" y="314" class="d-sub" text-anchor="middle" font-size="10">התראה, ״באמת סיימת?״</text></svg>
@@ -124,7 +124,7 @@ sys.exit(0)</code></pre>
       {
         "matcher": "Bash",
         "hooks": [
-          { "type": "command", "command": "python3 .claude/hooks/guard.py" }
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"" }
         ]
       }
     ]
@@ -154,7 +154,7 @@ sys.exit(0)</code></pre>
     "Notification": [
       {
         "hooks": [
-          { "type": "command", "command": "powershell -c [console]::beep(800,300)" }
+          { "type": "command", "command": "[console]::beep(800,300)", "shell": "powershell" }
         ]
       }
     ]
@@ -208,7 +208,7 @@ Add-Content -Path "$env:CLAUDE_PROJECT_DIR\.claude\edits.log" -Value $line</code
     <p>הגדירו Stop hook שמריץ את הטסטים של הפרויקט כש‑Claude מסיים לענות, וכותב את התוצאה לקובץ. שדרוג: חשבו (ובדקו בתיעוד של <code>/hooks</code>) איך Stop hook יכול להחזיר את Claude לעבודה אם הטסטים נכשלו.</p>
     <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>שוברים טסט בכוונה ונותנים ל‑Claude משימה קטנה. הוא לא מסיים את התור כל עוד הטסטים אדומים — הוא ממשיך ומתקן — וקובץ התוצאות מציג בסוף ריצה ירוקה. הוא גם לא נתקע בלולאה אינסופית.</div>
     <details class="solution"><summary>כיוון לפתרון</summary>
-      <p>‏Stop hook שמסיים עם קוד 2 ומסביר ב‑stderr ("הטסטים נכשלו, תקן לפני שאתה מסיים") מחזיר את Claude לעבודה. היזהרו מלולאה אינסופית: ה‑JSON שה‑Hook מקבל כולל שדה <code dir="ltr">stop_hook_active</code>, שערכו <code>true</code> כש‑Claude כבר ממשיך בעקבות Stop hook קודם. בדקו אותו כדי לא לחסום שוב ושוב על בעיה שלא תיפתר (‏Claude Code גם עוצר בעצמו אחרי מספר המשכים רצופים). הדפוס הזה, "לא סיימת עד שהבדיקות ירוקות", הוא אחד ממנועי האוטונומיה החזקים ביותר.</p>
+      <p>‏Stop hook שמסיים עם קוד 2 ומסביר ב‑stderr ("הטסטים נכשלו, תקן לפני שאתה מסיים") מחזיר את Claude לעבודה. היזהרו מלולאה אינסופית: ה‑JSON שה‑Hook מקבל כולל שדה <code dir="ltr">stop_hook_active</code>, שערכו <code>true</code> כש‑Claude כבר ממשיך בעקבות Stop hook קודם. בדקו אותו כדי לא לחסום שוב ושוב על בעיה שלא תיפתר (‏אחרי שמונה חסימות רצופות בלי שום פעולה של Claude ביניהן, Claude Code מתעלם מה‑Hook ומסיים). הדפוס הזה, "לא סיימת עד שהבדיקות ירוקות", הוא אחד ממנועי האוטונומיה החזקים ביותר.</p>
     </details>
   </div>
 

@@ -87,6 +87,21 @@
     <tr><td><a href="../agents/content/seo-checker.md" download><code dir="ltr">seo-checker</code></a> — SEO checker</td><td>Read, Write</td><td>a report: titles, description, keywords, internal links</td></tr>
   </table>
   </div>
+  <pre><span class="pre-label">.claude/agents/editor.md</span><code>---
+name: editor
+description: A strict copy editor for marketing content. Run it on every
+  draft before publishing.
+tools: Read, Edit
+---
+
+You are a magazine copy editor. Take a draft and edit it:
+1. Clean, natural English - no literal translations and no slang
+2. A sentence over 20 words - split it; a paragraph over 5 lines - shorten it
+3. Every factual claim needs a source in research.md. No source? Mark it
+   [source needed] and send the draft back to the writer
+4. An opening that doesn't answer "why read this?" within two lines - rewrite it
+
+Return: the edited text + a list of the substantive changes and why.</code></pre>
   <p><strong>The lesson from this world:</strong> the researcher's contract ("a source for every claim") is what keeps the whole squad from inventing facts. Credibility is built at the start of the chain.</p>
 
   <h3>Scaling up: the full marketing department</h3>
@@ -136,7 +151,7 @@
     <tr><td><a href="../agents/ops/watcher.md" download><code dir="ltr">watcher</code></a> — watcher</td><td>Read, Grep (logs), a monitoring MCP</td><td>a list of anomalies with severity: info / warn / critical</td></tr>
     <tr><td><a href="../agents/ops/diagnoser.md" download><code dir="ltr">diagnoser</code></a> — diagnoser</td><td>read only + limited Bash</td><td>a diagnosis: probable cause + evidence + "safe to auto-fix? yes/no"</td></tr>
     <tr><td><a href="../agents/ops/fixer.md" download><code dir="ltr">fixer</code></a> — fixer</td><td>restricted to an approved fix list</td><td>a fix + a commit on a branch + verification the incident is gone</td></tr>
-    <tr><td><a href="../agents/ops/reporter.md" download><code dir="ltr">reporter</code></a> — reporter</td><td>the send_alert mcp tool (Lesson 11)</td><td>critical → immediate alert; the rest → a morning digest</td></tr>
+    <tr><td><a href="../agents/ops/reporter.md" download><code dir="ltr">reporter</code></a> — reporter</td><td>an alert tool — e.g. <code dir="ltr">send_alert</code> from Lesson 11, when the squad runs in an SDK app that registers it (in plain Claude Code: a real Slack or email MCP server)</td><td>critical → immediate alert; the rest → a morning digest</td></tr>
   </table>
   </div>
   <p><strong>The lesson from this world:</strong> the "safe to auto-fix?" field in the diagnoser's contract is the entire decision point: the fixer handles only "yes", and every "no" goes to a human. The squad is autonomous exactly up to the risk boundary — and not one step beyond.</p>

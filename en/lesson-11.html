@@ -70,13 +70,13 @@ for await (const message of result) {
   if (message.type === "assistant") {
     console.log(message.message.content);   // watch the agent "think"
   }
-  if (message.type === "result") {
+  if (message.type === "result" &amp;&amp; message.subtype === "success") {
     console.log("Summary:", message.result);
     console.log("Cost ($):", message.total_cost_usd);
   }
 }</code></pre>
   <h3>Python</h3>
-  <pre><span class="pre-label">agent.py</span><code>import anyio
+  <pre><span class="pre-label">agent.py</span><code>import asyncio
 from claude_agent_sdk import query, ClaudeAgentOptions
 
 async def main():
@@ -90,7 +90,7 @@ async def main():
     ):
         print(message)
 
-anyio.run(main)</code></pre>
+asyncio.run(main())</code></pre>
   <p>Run it — and watch the agent work in the output: searching, reading, writing, returning a final result with a cost. <strong>This is a real autonomous agent</strong>: you gave a goal, and it chose the steps itself.</p>
 
   <h2>A custom tool</h2>
@@ -120,8 +120,12 @@ const result = query({
     allowedTools: ["Read", "Grep", "mcp__ops-tools__send_alert"],
     maxTurns: 30,
   },
-});</code></pre>
-  <p>Note the tool's description — "use only for severe incidents". As with Skills and subagents, the description is the interface between your intent and the agent's judgment. Want harder control? The SDK also supports hooks and <code>canUseTool</code> — your function approving or rejecting every tool call in real time, in code.</p>
+});
+
+for await (const message of result) {   // query() runs only while you iterate it
+  if (message.type === "result" &amp;&amp; message.subtype === "success") console.log(message.result);
+}</code></pre>
+  <p>Note the tool's description — "use only for severe incidents". As with Skills and subagents, the description is the interface between your intent and the agent's judgment. Want harder control? The SDK also supports hooks and <code>canUseTool</code> — your function deciding, in code, on every tool call that would otherwise stop for a permission prompt (calls already allowed by rules never reach it; to inspect <em>every</em> call, use a PreToolUse hook).</p>
 
   <h2>The five principles of safe autonomy</h2>
   <p>Everything you've learned in the course distills into five principles. An agent that satisfies all five — you can truly release:</p>
@@ -143,17 +147,18 @@ const result = query({
 
   <div class="callout tip">
     <span class="co-title">✅ Define a finish condition, not just a task</span>
-    The <code>/goal</code> command turns the first principle into a command: you set a <strong>condition</strong>, and Claude keeps working across turns until it's met. For example <code dir="ltr">/goal all tests pass and lint is clean</code>. The difference from "fix the tests" is that the agent doesn't decide for itself when it's done — there's an external criterion. To cancel: <code dir="ltr">/goal clear</code>.
+    The <code>/goal</code> command turns the first principle into a command: you set a <strong>condition</strong>, and Claude keeps working across turns until it's met. For example <code dir="ltr">/goal all tests pass and lint is clean</code>. The difference from "fix the tests": after each turn, a small fast model checks the condition against what happened in the conversation and decides whether to continue — so it isn't Claude itself declaring "done". Note that the checker doesn't run commands or read files on its own, so phrase a condition Claude will demonstrate in the conversation (say, "the test run shows 0 failures"). To cancel: <code dir="ltr">/goal clear</code>.
   </div>
 
   <h2>Running it again and again: /loop and scheduled tasks</h2>
   <p>An autonomous agent isn't only one that works on its own — it's also one that comes back to work without you reminding it. There are two ways, and neither needs code.</p>
   <p><strong>Inside an open session</strong> — the <code>/loop</code> command runs a prompt repeatedly:</p>
-  <pre><code># every five minutes, until you stop it:
+  <pre><code># every five minutes, until you ask Claude to cancel it:
 /loop 5m check if the deploy finished
 
 # with no interval — Claude paces itself according to the task:
 /loop go through the logs and report only if something new broke</code></pre>
+  <p>How to stop one: a fixed-interval loop isn't stopped by <kbd>Esc</kbd> or <kbd>Ctrl+C</kbd> — ask Claude to cancel it ("cancel the deploy check loop"). A self-paced loop stops with <kbd>Esc</kbd> on an empty prompt while it's waiting. A loop you don't cancel ends after 30 days.</p>
   <p>This is the tool for anything that is "keep an eye on this": waiting for CI, tracking a long process, re-checking some external state.</p>
   <p><strong>Without an open session</strong> — that's where scheduled tasks come in, and you've already seen their basic form: <code dir="ltr">claude -p</code> inside cron or GitHub Actions, from <a href="lesson-10.html">Lesson 10</a>. The same idea also exists as cloud scheduled tasks, which run without your machine being on at all.</p>
   <div class="callout tip">

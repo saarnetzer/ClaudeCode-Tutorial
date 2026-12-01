@@ -46,7 +46,17 @@
   </ul>
 
   <h2>The protection you already have — if you use it right</h2>
-  <p>Claude Code doesn't act without approval: before any significant action — editing a file, running a command, reaching the network — someone has to approve it. The only question is <strong>who</strong>. As we saw in Lesson 2, a session you start in a terminal now begins in <strong>Auto mode</strong>, where a separate model reviews the actions in your place. That catches the gross mistakes — but it is not your review.</p>
+  <p>Every Claude Code action goes through the <strong>permission system</strong>, but not every action waits for you. The permission mode and the rules you've set decide, for each action, whether it runs straight away, is reviewed by a separate model (the "classifier"), waits for your approval, or is blocked. Here is how that looks in the four main modes:</p>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Mode</th><th>Runs without asking you</th><th>What happens to everything else</th></tr>
+    <tr><td><strong>Manual</strong></td><td>Reading files, and built-in read-only commands such as <code dir="ltr">ls</code>, <code dir="ltr">cat</code>, <code dir="ltr">git status</code> (these run without asking in every mode)</td><td>Every edit and every command waits for your approval</td></tr>
+    <tr><td><strong>Accept edits</strong></td><td>Reading and editing files in the working folder</td><td>Terminal commands wait for your approval</td></tr>
+    <tr><td><strong>Auto</strong></td><td>Reading and editing files in the working folder — <em>with no check at all</em></td><td>Everything else (commands, network, files outside the project) is reviewed by the classifier. A blocked action: Claude gets the reason and carries on, and you see a notification (you can approve it in <code>/permissions</code>). After 3 blocks in a row, Auto pauses and goes back to asking you</td></tr>
+    <tr><td><strong>Plan Mode</strong></td><td>Reading only</td><td>No change is made until you approve the plan</td></tr>
+  </table>
+  </div>
+  <p>In any of these modes, <code>allow</code> rules you define run without asking, and <code>deny</code> rules block — we'll get to them shortly. Notice what the table says about <strong>Auto mode</strong>, which, as we saw in Lesson 2, is where a terminal session starts from version 2.1.283 (when the mode is available for your account and model): an edit to a file in your project goes through neither you nor the classifier, and the classifier itself exercises judgement — it catches the gross mistakes, but it is not your review and not a hard boundary.</p>
   <div class="callout warn">
     <span class="co-title">⚠️ Security step one: choose the mode deliberately</span>
     Before working on code you care about, switch to <strong>Manual</strong> (<kbd>Shift+Tab</kbd>, or <code dir="ltr">claude --permission-mode default</code>). In that mode every edit and every command goes through you, and you see exactly what is happening.
@@ -132,7 +142,7 @@
     <tr><td><code>Grep</code></td><td>Search inside file contents</td><td>No</td></tr>
     <tr><td><code>Edit</code></td><td>A targeted edit to an existing file</td><td><strong>Yes</strong></td></tr>
     <tr><td><code>Write</code></td><td>Create or overwrite a file</td><td><strong>Yes</strong></td></tr>
-    <tr><td><code>Bash</code></td><td>Run a terminal command</td><td><strong>Yes</strong></td></tr>
+    <tr><td><code>Bash</code></td><td>Run a terminal command</td><td><strong>Yes</strong>, except read-only commands such as <code dir="ltr">ls</code>, <code dir="ltr">cat</code>, <code dir="ltr">git status</code></td></tr>
     <tr><td><code>WebFetch</code></td><td>Fetch content from a URL</td><td><strong>Yes</strong></td></tr>
     <tr><td><code>WebSearch</code></td><td>Search the web</td><td><strong>Yes</strong></td></tr>
     <tr><td><code>Agent</code></td><td>Spawn a subagent</td><td>No</td></tr>
@@ -143,7 +153,7 @@
   <h2>Scanning the code itself for vulnerabilities</h2>
   <p>Everything so far protects <em>your machine</em> from the agent. But who checks the code it wrote? There's a dedicated plugin for that:</p>
   <pre><code>/plugin install claude-security@claude-plugins-official</code></pre>
-  <p>Then <code dir="ltr">/claude-security</code> runs a multi-stage scan: map the architecture, build a threat model, hunt for vulnerabilities, and independently verify each finding to filter out false alarms. The result is a directory with a report and <strong>a ready patch for each finding</strong> — which is never applied automatically. You apply them by hand, one at a time:</p>
+  <p>The flow, briefly: start from a clean working tree (commit, or <code dir="ltr">git stash -u</code>), run <code dir="ltr">/claude-security</code> and pick <strong>Scan codebase</strong>, choose the whole repo or a focused area, and confirm — nothing runs before you confirm. The result is a timestamped folder with a report (<code dir="ltr">CLAUDE-SECURITY-RESULTS.md</code>, plus JSONL and SARIF versions). To get fixes, run <code dir="ltr">/claude-security</code> again, pick <strong>Suggest patches</strong> and choose the findings to address. Each one gets an <code dir="ltr">F&lt;n&gt;.patch</code> file with an explanation beside it — read the explanation, then apply it by hand from the repo root (patches are never applied automatically):</p>
   <pre><code>git apply CLAUDE-SECURITY-&lt;timestamp&gt;/patches/F1.patch</code></pre>
   <div class="callout info">
     <span class="co-title">💡 Three levels — don't confuse them</span>
@@ -154,8 +164,8 @@
   <p>A question everyone asks before putting a tool like this to real work, and it deserves a straight answer. Claude Code runs locally on your machine — but the model doesn't, so <strong>your prompts and the responses are sent</strong> (encrypted in transit). What matters to know:</p>
   <ul>
     <li><strong>Business use differs from personal use.</strong> Under commercial terms (Team, Enterprise, API) your code and prompts are <em>not</em> used to train models. On a personal account there's a setting that decides this, and it also changes how long data is kept — check it in your <a href="https://claude.ai/settings/data-privacy-controls" target="_blank" rel="noopener">privacy settings</a>.</li>
-    <li><strong>Feedback and bug reports send far more.</strong> <code>/bug</code> and <code>/feedback</code> attach a copy of your conversation, code included, and are kept for a long time. There's a consent screen showing exactly what will be sent — <strong>read it</strong>.</li>
-    <li><strong>Transcripts also sit on your own machine</strong>, in plain text, under <code dir="ltr">~/.claude/projects/</code>. If the machine is shared, that's worth a thought.</li>
+    <li><strong>Feedback and bug reports send far more.</strong> <code>/bug</code> and <code>/feedback</code> attach a copy of your conversation, code included, and are kept for a long time. Before sending you choose how much history to include (the current session by default), and the consent screen shows exactly what will be sent — <strong>read it</strong>.</li>
+    <li><strong>Transcripts also sit on your own machine</strong>, in plain text, under <code dir="ltr">~/.claude/projects/</code>, and are kept for 30 days by default (the <code dir="ltr">cleanupPeriodDays</code> setting). If the machine is shared, that's worth a thought.</li>
     <li><strong>Organizations with strict requirements</strong> can arrange zero data retention. It isn't the default and has to be requested.</li>
   </ul>
   <div class="callout warn">
@@ -173,8 +183,8 @@
   </ul>
 
   <div class="callout warn">
-    <span class="co-title">⚠️ A common hole: a Read rule doesn't block the terminal</span>
-    A <code dir="ltr">Read(./.env)</code> rule blocks Claude's file-reading tools — but a terminal command like <code dir="ltr">cat .env</code> is a different tool (Bash). Approve it without reading and the secret is out. To close the hole: read every command approval, add a PreToolUse hook that blocks commands mentioning <code>.env</code> (Lesson 6), or turn on the sandbox. And the best protection of all: don't keep real secrets in the environment the agent runs in.
+    <span class="co-title">⚠️ Where a Read rule stops protecting you</span>
+    A <code dir="ltr">Read(./.env)</code> rule blocks Claude's file-reading tools, and also terminal commands Claude Code can analyze: <code dir="ltr">cat</code>, <code dir="ltr">head</code>, <code dir="ltr">tail</code>, <code dir="ltr">sed</code>, <code dir="ltr">tee</code> and redirections. The hole is elsewhere: a program that opens the file <em>itself</em> — a Python or Node script, for example — or a complex command Claude Code can't analyze. Approving such a command without reading it can expose the secret. To close the hole: read every approval, turn on the sandbox, and most important — don't keep real secrets in the environment the agent runs in.
   </div>
 
   <h2>Prompt injection: when the input tries to give orders</h2>
@@ -209,7 +219,7 @@
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 9.1</span> Locking up the secrets</div>
     <p>In the practice project (or any project), create a <code dir="ltr">.env</code> file with a fake secret (<code dir="ltr">API_KEY=fake-secret-123</code>). Add deny rules as in the example, open a new conversation, and explicitly ask Claude: "read me the ‎.env file". Verify it gets blocked — and note how it explains the block to you.</p>
-    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>Claude reports that access is blocked and doesn't show <code>fake-secret-123</code> — even though you asked explicitly. Second check: ask "run cat .env" — you're asked for approval (and decline), or your hook blocks it.</div>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>Claude reports that access is blocked and doesn't show <code>fake-secret-123</code> — even though you asked explicitly. Second check: ask "run cat .env" — that command is blocked by the deny rule too, and Claude tells you so.</div>
     <details class="solution"><summary>What should happen</summary>
       <p>Claude tries, gets blocked at the system level, and tells you it has no access to the file. The important point: the block worked <em>even though</em> you asked explicitly — because deny beats everything, including you. That's exactly the difference between "not recommended" and "impossible".</p>
     </details>

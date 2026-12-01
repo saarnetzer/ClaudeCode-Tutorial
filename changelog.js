@@ -4,6 +4,30 @@
    according to the page's <html lang>. */
 window.COURSE_CHANGELOG = [
   {
+    version: "4.3.0",
+    date: "2026-12-01",
+    title: "מעבר טכני מלא על פרקים 6–13 מול התיעוד",
+    titleEn: "A full technical pass over Lessons 6–13 against the docs",
+    changes: [
+      "🔒 פרק 9: הפתיח מסביר במדויק מה רץ בלי לשאול בכל מצב הרשאות, כולל טבלה. ובמקום ״כל פעולה דורשת אישור״ — מה המסווג של Auto בודק, ומה קורה כשהוא חוסם",
+      "⚠️ תיקון לגרסה 4.1.0: כתבנו שכלל Read על ‎.env לא חוסם cat בטרמינל — זה לא נכון. הכלל חל גם על cat, head, tail ודומיהן. החור האמיתי: תוכנה שפותחת את הקובץ בעצמה, כמו סקריפט Python. הפרק והתרגיל תוקנו",
+      "פרק 10: דוגמת הסקירה האוטומטית לא פרסמה דבר ב-PR — הוחלפה בדוגמה מהתיעוד שמפרסמת הערות. גם: structured_output עם --json-schema, ודרישות /install-github-app",
+      "פרקים 11–12: דוגמאות ה-SDK תוקנו כך שהסוכן באמת רץ ושהתוצאה נקראת רק בהצלחה — ונבדקו מול חבילות ה-SDK האמיתיות. canUseTool, ‏/goal ועצירת /loop מתוארים במדויק",
+      "פרק 7: שרתי MCP שהועברו לארכיון הוחלפו בשרתים מהתיעוד (DBHub, ‏GitHub המרוחק), ואזהרה לא לשים טוקנים ב-.mcp.json",
+      "פרק 6: Hook ב-Windows רץ ב-Git Bash כברירת מחדל — הדוגמה משתמשת עכשיו ב-\"shell\": \"powershell\" · נתיב הסקריפט דרך CLAUDE_PROJECT_DIR · מגבלת שמונה החסימות של Stop hook",
+      "תיקונים קטנים: צוותי סוכנים יכולים להיווצר בלי שביקשתם כשהתכונה מופעלת · גרסאות מינימום ל-/list-agents ו-/agents · דוגמת editor חסרה בפרק 13 באנגלית · המילון ופרקים 1–2 מעודכנים"
+    ],
+    changesEn: [
+      "🔒 Lesson 9: the opening now explains precisely what runs without asking in each permission mode, with a table. Instead of \"every action needs approval\" — what Auto's classifier reviews, and what happens when it blocks",
+      "⚠️ Correction to 4.1.0: we wrote that a Read rule on .env doesn't block cat in the terminal — that's wrong. The rule also applies to cat, head, tail and similar. The real gap: a program that opens the file itself, such as a Python script. The lesson and the exercise are fixed",
+      "Lesson 10: the auto-review example never posted anything on the PR — replaced with the example from the docs, which posts comments. Also: structured_output with --json-schema, and the requirements of /install-github-app",
+      "Lessons 11–12: the SDK examples are fixed so the agent actually runs and the result is read only on success — and type-checked against the real SDK packages. canUseTool, /goal and stopping /loop are described precisely",
+      "Lesson 7: archived MCP servers replaced with the ones in the docs (DBHub, GitHub's remote server), plus a warning not to put tokens in .mcp.json",
+      "Lesson 6: on Windows a hook runs in Git Bash by default — the example now uses \"shell\": \"powershell\" · the script path goes through CLAUDE_PROJECT_DIR · the Stop hook's eight-block cap",
+      "Small fixes: agent teams can form without being asked while the feature is on · minimum versions for /list-agents and /agents · the editor example missing from English Lesson 13 · the glossary and Lessons 1–2 updated"
+    ]
+  },
+  {
     version: "4.2.2",
     date: "2026-12-01",
     title: "פרק 1 מתאר נכון מתי Claude מבקש אישור",

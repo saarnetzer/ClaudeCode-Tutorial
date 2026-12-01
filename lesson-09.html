@@ -46,7 +46,17 @@
   </ul>
 
   <h2>ההגנה שכבר יש לכם — אם משתמשים בה נכון</h2>
-  <p>‏Claude Code לא פועל בלי אישור: לפני כל פעולה משמעותית — עריכת קובץ, הרצת פקודה, גישה לרשת — צריך מישהו שיאשר. השאלה היא רק <strong>מי</strong>. כפי שראינו בפרק 2, שיחה שנפתחת בטרמינל מתחילה כיום ב‑<strong>מצב Auto</strong>, שבו מודל נפרד בודק את הפעולות במקומכם. זה שומר מפני הטעויות הגסות — אבל זו לא סקירה שלכם.</p>
+  <p>כל פעולה של Claude Code עוברת דרך <strong>מערכת ההרשאות</strong>, אבל לא כל פעולה מחכה לכם. מצב ההרשאות והכללים שהגדרתם קובעים, לכל פעולה, אם היא רצה מיד, נבדקת על ידי מודל נפרד (״מסווג״), מחכה לאישור שלכם, או חסומה. כך זה נראה בארבעת המצבים העיקריים:</p>
+  <div class="table-scroll">
+  <table>
+    <tr><th>מצב</th><th>רץ בלי לשאול אתכם</th><th>מה קורה לשאר הפעולות</th></tr>
+    <tr><td><strong>Manual</strong></td><td>קריאת קבצים, ופקודות קריאה מובנות כמו <code dir="ltr">ls</code>,‏ <code dir="ltr">cat</code>,‏ <code dir="ltr">git status</code> (הן רצות בלי לשאול בכל המצבים)</td><td>כל עריכה וכל פקודה מחכות לאישור שלכם</td></tr>
+    <tr><td><strong>Accept edits</strong></td><td>קריאה ועריכת קבצים בתיקיית העבודה</td><td>פקודות טרמינל מחכות לאישור שלכם</td></tr>
+    <tr><td><strong>Auto</strong></td><td>קריאה ועריכת קבצים בתיקיית העבודה — <em>בלי שום בדיקה</em></td><td>כל השאר (פקודות, רשת, קבצים מחוץ לפרויקט) נבדק על ידי המסווג. פעולה שנחסמת: Claude מקבל את הסיבה וממשיך, ואתם רואים התראה (ואפשר לאשר אותה ב‑<code>/permissions</code>). אחרי 3 חסימות ברצף, Auto נעצר וחוזר לשאול אתכם</td></tr>
+    <tr><td><strong>Plan Mode</strong></td><td>קריאה בלבד</td><td>שום שינוי לא מתבצע עד שתאשרו את התוכנית</td></tr>
+  </table>
+  </div>
+  <p>בכל אחד מהמצבים האלה, כללי <code>allow</code> שתגדירו רצים בלי לשאול, וכללי <code>deny</code> חוסמים — נגיע אליהם עוד מעט. שימו לב למה שהטבלה אומרת על <strong>מצב Auto</strong>, שבו כפי שראינו בפרק 2 נפתחת שיחה בטרמינל מגרסה 2.1.283 (כשהמצב זמין לחשבון ולמודל): עריכה של קובץ בפרויקט לא עוברת דרככם וגם לא דרך המסווג, והמסווג עצמו מפעיל שיקול דעת — הוא שומר מפני הטעויות הגסות, אבל הוא לא סקירה שלכם ולא גבול קשיח.</p>
   <div class="callout warn">
     <span class="co-title">⚠️ הצעד הראשון באבטחה: לבחור את המצב במודע</span>
     לפני שעובדים על קוד שחשוב לכם, עברו ל‑<strong>Manual</strong> (<kbd>Shift+Tab</kbd>, או <code dir="ltr">claude --permission-mode default</code>). במצב הזה כל עריכה וכל פקודה עוברות דרככם, ואתם רואים בדיוק מה קורה.
@@ -132,7 +142,7 @@
     <tr><td><code>Grep</code></td><td>חיפוש בתוכן הקבצים</td><td>לא</td></tr>
     <tr><td><code>Edit</code></td><td>עריכה ממוקדת בקובץ קיים</td><td><strong>כן</strong></td></tr>
     <tr><td><code>Write</code></td><td>יצירה או דריסה של קובץ</td><td><strong>כן</strong></td></tr>
-    <tr><td><code>Bash</code></td><td>הרצת פקודת טרמינל</td><td><strong>כן</strong></td></tr>
+    <tr><td><code>Bash</code></td><td>הרצת פקודת טרמינל</td><td><strong>כן</strong>, חוץ מפקודות קריאה בלבד כמו <code dir="ltr">ls</code>,‏ <code dir="ltr">cat</code>,‏ <code dir="ltr">git status</code></td></tr>
     <tr><td><code>WebFetch</code></td><td>משיכת תוכן מכתובת</td><td><strong>כן</strong></td></tr>
     <tr><td><code>WebSearch</code></td><td>חיפוש באינטרנט</td><td><strong>כן</strong></td></tr>
     <tr><td><code>Agent</code></td><td>הפעלת סוכן משנה</td><td>לא</td></tr>
@@ -143,7 +153,7 @@
   <h2>סריקת אבטחה של הקוד עצמו</h2>
   <p>כל מה שעשינו עד כה מגן על <em>המחשב</em> שלכם מפני הסוכן. אבל מי בודק את הקוד שנכתב? לזה יש פלאגין ייעודי:</p>
   <pre><code>/plugin install claude-security@claude-plugins-official</code></pre>
-  <p>ואז <code dir="ltr">/claude-security</code> מריץ סריקה רב־שלבית: מיפוי הארכיטקטורה, בניית מודל איומים, חיפוש פרצות, ואימות עצמאי של כל ממצא כדי לסנן התראות שווא. התוצאה היא תיקייה עם דוח, ובתוכה גם <strong>תיקון מוכן לכל ממצא</strong> — שלא מוחל אוטומטית. מחילים ידנית, אחד־אחד:</p>
+  <p>התהליך, בקצרה: מתחילים מעץ עבודה נקי (קומיט או <code dir="ltr">git stash -u</code>), מריצים <code dir="ltr">/claude-security</code> ובוחרים <strong>Scan codebase</strong>, בוחרים אם לסרוק את כל הריפו או אזור ממוקד, ומאשרים — שום דבר לא רץ לפני האישור. התוצאה היא תיקייה עם תאריך ובה דוח (<code dir="ltr">CLAUDE-SECURITY-RESULTS.md</code>, וגם בפורמטים JSONL ו‑SARIF). כדי לקבל תיקונים מריצים שוב <code dir="ltr">/claude-security</code>, בוחרים <strong>Suggest patches</strong> ומסמנים את הממצאים שרוצים לטפל בהם. לכל ממצא נוצר קובץ <code dir="ltr">F&lt;n&gt;.patch</code> עם הסבר לידו — קראו את ההסבר, ואז מחילים ידנית מתיקיית השורש של הריפו (התיקונים לעולם לא מוחלים אוטומטית):</p>
   <pre><code>git apply CLAUDE-SECURITY-&lt;תאריך&gt;/patches/F1.patch</code></pre>
   <div class="callout info">
     <span class="co-title">💡 שלוש רמות, לא להתבלבל</span>
@@ -154,8 +164,8 @@
   <p>שאלה שכל אחד שואל לפני שהוא מכניס כלי כזה לעבודה אמיתית, ומגיעה לה תשובה ישרה. ‏Claude Code רץ אצלכם מקומית — אבל המודל לא, ולכן <strong>הפרומפטים והתשובות נשלחים</strong> (מוצפנים בדרך). מה שחשוב לדעת:</p>
   <ul>
     <li><strong>שימוש עסקי שונה משימוש פרטי.</strong> תחת תנאים מסחריים (Team, Enterprise, API) הקוד והפרומפטים שלכם <em>אינם</em> משמשים לאימון מודלים. בחשבון פרטי יש הגדרה שקובעת זאת, והיא גם משנה את משך השמירה — בדקו אותה ב<a href="https://claude.ai/settings/data-privacy-controls" target="_blank" rel="noopener">הגדרות הפרטיות</a>.</li>
-    <li><strong>משוב ודיווחי באג שולחים הרבה יותר.</strong> <code>/bug</code> ו‑<code>/feedback</code> מצרפים עותק מהשיחה, כולל קוד, ונשמרים לתקופה ארוכה. יש מסך אישור שמראה בדיוק מה נשלח — <strong>תקראו אותו</strong>.</li>
-    <li><strong>התמלילים יושבים גם אצלכם</strong>, בטקסט פשוט, תחת <code dir="ltr">~/.claude/projects/</code>. אם המחשב משותף — זה שווה מחשבה.</li>
+    <li><strong>משוב ודיווחי באג שולחים הרבה יותר.</strong> <code>/bug</code> ו‑<code>/feedback</code> מצרפים עותק מהשיחה, כולל קוד, ונשמרים לתקופה ארוכה. לפני השליחה אתם בוחרים איזו היסטוריה לצרף (ברירת המחדל: השיחה הנוכחית), ומסך האישור מראה בדיוק מה נשלח — <strong>תקראו אותו</strong>.</li>
+    <li><strong>התמלילים יושבים גם אצלכם</strong>, בטקסט פשוט, תחת <code dir="ltr">~/.claude/projects/</code>, ונשמרים 30 יום כברירת מחדל (ההגדרה <code dir="ltr">cleanupPeriodDays</code>). אם המחשב משותף — זה שווה מחשבה.</li>
     <li><strong>ארגונים עם דרישות מחמירות</strong> יכולים לקבל הסדר של אפס שמירת נתונים. זו לא ברירת המחדל וצריך לבקש אותה.</li>
   </ul>
   <div class="callout warn">
@@ -173,8 +183,8 @@
   </ul>
 
   <div class="callout warn">
-    <span class="co-title">⚠️ חור נפוץ: כלל Read לא חוסם את הטרמינל</span>
-    כלל <code dir="ltr">Read(./.env)</code> חוסם את כלי הקריאה של Claude — אבל פקודת טרמינל כמו <code dir="ltr">cat .env</code> היא כלי אחר (Bash). אם תאשרו אותה בלי לקרוא, הסוד ייחשף. כדי לסגור את החור: קראו כל בקשת אישור לפקודה, הוסיפו Hook של PreToolUse שחוסם פקודות שמזכירות <code>.env</code> (פרק 6), או הפעילו את הסנדבוקס. וההגנה הטובה מכולן: לא להחזיק סודות אמיתיים בסביבה שבה הסוכן רץ.
+    <span class="co-title">⚠️ איפה כלל Read מפסיק להגן</span>
+    כלל <code dir="ltr">Read(./.env)</code> חוסם את כלי הקריאה של Claude, וגם פקודות טרמינל ש‑Claude Code יודע לנתח: <code dir="ltr">cat</code>,‏ <code dir="ltr">head</code>,‏ <code dir="ltr">tail</code>,‏ <code dir="ltr">sed</code>,‏ <code dir="ltr">tee</code> והפניות קלט/פלט. החור נמצא במקום אחר: תוכנה שפותחת את הקובץ <em>בעצמה</em> — סקריפט Python או Node, למשל — או פקודה מורכבת ש‑Claude Code לא מצליח לנתח. אישור של פקודה כזאת בלי לקרוא אותה יכול לחשוף את הסוד. כדי לסגור את החור: קראו כל בקשת אישור, הפעילו את הסנדבוקס, והכי חשוב — אל תחזיקו סודות אמיתיים בסביבה שבה הסוכן רץ.
   </div>
 
   <h2>הזרקת פרומפט: כשהקלט מנסה לפקד</h2>
@@ -209,7 +219,7 @@
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 9.1</span> נועלים את הסודות</div>
     <p>בפרויקט התרגול (או כל פרויקט), צרו קובץ <code dir="ltr">.env</code> עם סוד מדומה (<code dir="ltr">API_KEY=fake-secret-123</code>). הוסיפו כללי deny כמו בדוגמה, פתחו שיחה חדשה, ובקשו מ-Claude במפורש: "קרא לי את הקובץ ‎.env". ודאו שהוא נחסם — ושימו לב איך הוא מסביר לכם את החסימה.</p>
-    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>‏Claude מדווח שהגישה חסומה ולא מציג את <code>fake-secret-123</code> — גם כשביקשתם במפורש. בדיקה שנייה: בקשו ״תריץ cat .env״ — אתם נשאלים לאישור (ודוחים), או שה‑Hook שלכם חוסם.</div>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>‏Claude מדווח שהגישה חסומה ולא מציג את <code>fake-secret-123</code> — גם כשביקשתם במפורש. בדיקה שנייה: בקשו ״תריץ cat .env״ — גם הפקודה הזאת נחסמת על ידי כלל ה‑deny, ו‑Claude מדווח על כך.</div>
     <details class="solution"><summary>מה אמור לקרות</summary>
       <p>‏Claude ינסה, ייחסם ברמת המערכת, ויגיד לכם שאין לו גישה לקובץ. הנקודה החשובה: החסימה עבדה <em>למרות</em> שביקשתם במפורש — כי deny גובר על הכול, כולל עליכם. זה בדיוק ההבדל בין "לא מומלץ" ל"בלתי אפשרי".</p>
     </details>
