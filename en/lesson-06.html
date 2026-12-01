@@ -32,7 +32,7 @@
 <main id="main" class="wrap">
   <span class="kicker">Lesson 6 of 13</span><a class="track-chip advanced" href="index.html#track-advanced">🚀 Advanced track</a><span class="readtime">⏱ about 25 min</span>
   <h1>Hooks — automating your workflow</h1>
-  <p class="lead">Until now we asked Claude to do things. Hooks are the opposite: <em>your</em> code running automatically around Claude's actions — no asking, no relying on memory, one hundred percent of the time. It's the difference between "please run the formatter" and "the formatter always runs, period".</p>
+  <p class="lead">Until now we asked Claude to do things. Hooks are the opposite: <em>your</em> code running automatically around Claude's actions — no asking, no relying on memory: as long as the hook is configured correctly and matches the event and the tool, it runs every time. It's the difference between "please run the formatter" and "the formatter runs automatically after every edit".</p>
   <p class="docref">📖 Official docs for this lesson: <a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">Hooks</a> · If anything here doesn't match what you see, the docs win — and we'd love to <a href="feedback.html">hear about it</a>.</p>
   <div class="callout info track-start">
     <span class="co-title">🚀 Welcome to the advanced track</span>
@@ -131,6 +131,10 @@ sys.exit(0)</code></pre>
   }
 }</code></pre>
   <p>Now even if Claude tries (or is convinced by a confused request of yours...) to run <code dir="ltr">rm -rf /</code> — the action is blocked at the system level, and it gets an explanation and finds another way.</p>
+  <div class="callout warn">
+    <span class="co-title">⚠️ This is a demonstration, not a complete security mechanism</span>
+    A list of patterns like the one in this script stops common mistakes, but it is easy to get around: another way of writing the same command (<code dir="ltr">rm -r -f /</code>), a script that does the deleting, or a command you didn't think of. A hook also depends on being set up correctly: a matcher that doesn't match the tool, a script that fails, or a dependency missing from the environment — and it simply stops nothing. So hooks are <em>one layer</em>: alongside them you need deny rules, least-privilege permissions and an isolated environment for automated runs — all in Lesson 9.
+  </div>
 
   <h2>Example 3: a notification when you're needed</h2>
   <p>Gave Claude a long task and went for coffee? Have it announce when it needs approval:</p>

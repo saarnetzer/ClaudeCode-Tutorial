@@ -118,6 +118,7 @@
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 3.2</span> Practicing recovery — on purpose</div>
     <p>In the previous exercise's project (after a commit!), ask Claude to "delete half the code in the main file" (yes, really). Then recover: "return to the state of the last commit". Verify everything came back.</p>
+    <p class="docref">Note: here you restore with <strong>git</strong>, not with checkpoints (<code>/rewind</code>). Checkpoints only cover edits Claude made with its own editing tools — not terminal commands, not your changes and not changes outside the project. Git covers all of them, which is why it is the main safety net.</p>
     <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>After the restore, <code dir="ltr">git status</code> is clean, <code dir="ltr">git diff</code> is empty, and the app works exactly as it did before the "deletion".</div>
     <details class="solution"><summary>Why this exercise matters</summary>
       <p>Whoever experiences one successful recovery stops being afraid. The fear "the agent will ruin something" evaporates when you know for certain that anything after a commit is reversible in 10 seconds. It changes your entire way of working.</p>
