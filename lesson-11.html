@@ -33,6 +33,7 @@
   <span class="kicker">פרק 11 מתוך 13</span><span class="readtime">⏱ כ-25 דק'</span>
   <h1>סוכנים אוטונומיים לגמרי — Agent SDK ועקרונות עבודה</h1>
   <p class="lead">בפרק הזה נבנה סוכן משלנו בקוד עם ה‑Claude Agent SDK — אותו מנוע שמריץ את Claude Code עצמו — ונלמד את חמשת העקרונות שמבדילים בין סוכן אוטונומי שמייצר ערך לבין כזה שמייצר בלגן.</p>
+  <p class="docref">📖 התיעוד הרשמי לנושא הפרק: <a href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener">Agent SDK</a> · אם משהו כאן לא תואם למה שאתם רואים — התיעוד קובע, ונשמח <a href="feedback.html">לשמוע</a>.</p>
 
   <h2>מה נלמד בפרק</h2>
   <ul class="checklist">
@@ -164,6 +165,7 @@ const result = query({
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 11.1</span> הסוכן הראשון שלכם בקוד</div>
     <p>הריצו את סוכן ה‑TODO מהדוגמה (בשפה שנוחה לכם) על פרויקט אמיתי. אחר כך שנו את המשימה למשהו שלכם: יצירת דוח תיעוד, איתור קוד מת, בדיקת עקביות תרגומים. עקבו בפלט אחרי הצעדים שהוא בוחר.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>הסקריפט מסתיים בלי שגיאה, הקובץ <code>TODO_REPORT.md</code> קיים, ומספר הפריטים בו תואם בערך ל‑<code dir="ltr">grep -rn TODO . | wc -l</code>. העלות מודפסת בסוף.</div>
     <details class="solution"><summary>אם משהו נתקע</summary>
       <p>ודאו שמשתנה הסביבה <code dir="ltr">ANTHROPIC_API_KEY</code> מוגדר, ושה‑allowedTools כוללים את מה שהמשימה באמת דורשת (כתיבת דוח = צריך Write). שגיאת "כלי לא מורשה" בפלט היא רמז מדויק למה שחסר.</p>
     </details>
@@ -172,6 +174,7 @@ const result = query({
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 11.2</span> כלי מותאם + שיקול דעת</div>
     <p>בנו סוכן "בודק בריאות פרויקט" עם כלי מותאם אחד: <code dir="ltr">report_status(status, details)</code> שכותב לקובץ JSON (או שולח הודעה אמיתית — טלגרם/סלאק אם תרצו). המשימה: "הרץ טסטים ו‑lint; דווח ok אם הכול תקין, ו‑failed עם פירוט אם לא". הריצו פעם על פרויקט תקין ופעם על שבור.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>בפרויקט התקין הכלי שלכם מקבל <code>ok</code>. בפרויקט השבור הוא מקבל <code>failed</code>, וה‑details כוללים את שם הטסט או את שגיאת ה‑lint האמיתית — לא תיאור כללי.</div>
     <details class="solution"><summary>מה בודקים כאן</summary>
       <p>שהסוכן מפעיל את הכלי שלכם <em>נכון</em>: פעם אחת עם ok, פעם עם failed + פירוט אמיתי של הכשל. אם הוא מדווח ok על פרויקט שבור — חדדו את הפרומפט ("הרץ בפועל וקרא את הפלט; אל תניח"). ברוכים הבאים להנדסת סוכנים.</p>
     </details>
@@ -180,6 +183,7 @@ const result = query({
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 11.3</span> פרויקט גמר: הסוכן הלילי</div>
     <p>חברו הכול: בנו סוכן שרץ מתוזמן (cron או GitHub Actions מתוזמן) פעם ביום על ריפו שלכם, ומבצע משימת תחזוקה לבחירתכם מקצה לקצה — על ענף נפרד, עם טסטים כלולאת משוב, maxTurns, קובץ מצב, ו‑PR כתוצר. תנו לו לרוץ שלושה לילות וסקרו את התוצרים.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>אחרי שלושה לילות יש שלושה PRs (או דוחות), ה‑CI שלהם ירוק, <code dir="ltr">git log main</code> לא כולל אף קומיט ישיר של הסוכן, העלות הכוללת בתוך התקרה שקבעתם, ועל כל PR החלטתם — מיזוג או דחייה מנומקת.</div>
     <details class="solution"><summary>מסגרת מומלצת</summary>
       <p>קחו את <code dir="ltr">nightly-deps.sh</code> מפרק 10 כשלד, והחליפו את המשימה: ניקוי קוד מת, שיפור כיסוי טסטים ("הוסף טסט אחד לקובץ הכי פחות מכוסה"), או עדכון תיעוד. עברו על חמשת העקרונות כ‑checklist לפני ההרצה הראשונה. אחרי שלושה לילות תדעו בדיוק מה לחזק — וזו בדיוק המיומנות של מהנדס סוכנים.</p>
     </details>

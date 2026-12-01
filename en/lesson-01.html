@@ -33,6 +33,7 @@
   <span class="kicker">Lesson 1 of 13</span><span class="readtime">⏱ about 25 min</span>
   <h1>What is Claude Code? Install and first run</h1>
   <p class="lead">In this lesson you'll understand what Claude Code actually does, install it on your machine, and within fifteen minutes run your first conversation — one that really produces working code.</p>
+  <p class="docref">📖 Official docs for this lesson: <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">Setup</a> · <a href="https://code.claude.com/docs/en/authentication" target="_blank" rel="noopener">Authentication</a> · If anything here doesn't match what you see, the docs win — and we'd love to <a href="feedback.html">hear about it</a>.</p>
 
   <h2>What you'll learn</h2>
   <ul class="checklist">
@@ -170,14 +171,16 @@ claude</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 1.1</span> Install and verify</div>
     <p>Install Claude Code for your operating system and make sure <code>claude --version</code> returns a version number. Then run <code>claude</code> in an empty folder and complete the sign-in.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span><code>claude --version</code> prints a version number, and <code>claude</code> in an empty folder opens an input prompt without asking you to log in again.</div>
     <details class="solution"><summary>Peek at the solution</summary>
-      <p>If <code>claude --version</code> fails right after installing: open a new terminal. If it still fails with npm — check that <code dir="ltr">npm bin -g</code> is on your PATH. The official install script handles this automatically.</p>
+      <p>If <code>claude --version</code> fails right after installing: open a new terminal. If it still fails with npm — check that the folder <code dir="ltr">$(npm prefix -g)/bin</code> is on your PATH. The official install script handles this automatically.</p>
     </details>
   </div>
 
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 1.2</span> Your first project</div>
     <p>In a new folder, ask Claude to build a "personal page" — one HTML page with your name, interests, and a button that changes the background color. Open the result in a browser. Then — and this is the important part — ask for a <strong>change</strong>: "add a dark mode that survives page refresh".</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>Open the file in a browser, switch on dark mode and refresh (<kbd>F5</kbd>) — the page stays dark. Close the browser and reopen — still dark.</div>
     <details class="solution"><summary>Peek at the solution</summary>
       <p>The point of this exercise: seeing that Claude Code remembers context. In the change request you don't need to re-explain what's in the file — it reads it itself and edits only what's needed. For persistence it will probably use <code>localStorage</code>. If not — ask explicitly.</p>
     </details>
@@ -186,6 +189,7 @@ claude</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 1.3</span> Stopping mid-flight</div>
     <p>Deliberately give Claude a big task ("build a full site with 5 pages...") and press <kbd>Esc</kbd> mid-work. Change direction: "actually one page is enough, but add a contact form". Notice how it adapts without starting over.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span><code>ls</code> in the folder shows one HTML page (not five) with a working contact form. If files from the earlier direction are left over, ask Claude to clean them up.</div>
     <details class="solution"><summary>Peek at the solution</summary>
       <p><kbd>Esc</kbd> is one of the most important tools in daily work: stopping and re-aiming is cheaper than letting Claude finish in the wrong direction and then fixing. A good agent = early feedback.</p>
     </details>

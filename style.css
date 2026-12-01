@@ -627,3 +627,23 @@ ul.checklist li::marker { content: ""; }
   details[open] > summary ~ * { display: block; }
   .table-scroll { overflow: visible !important; }
 }
+
+/* Success criteria inside exercises */
+.success-check {
+  margin-top: .8rem;
+  background: color-mix(in srgb, var(--green) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--green) 35%, transparent);
+  border-radius: 8px;
+  padding: .6rem .9rem;
+  font-size: .95rem;
+}
+.success-check .sc-title { display: block; font-weight: 700; color: var(--green); margin-bottom: .2rem; }
+
+/* Pointer to the official docs, under each lesson's lead */
+.docref {
+  font-size: .82rem; color: var(--text3);
+  border: 1px dashed var(--border); border-radius: 8px;
+  padding: .35rem .75rem; margin: .5rem 0 1rem;
+}
+.docref a { color: var(--text2); text-decoration: underline; }
+@media print { .docref { display: none; } }

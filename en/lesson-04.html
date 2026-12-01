@@ -33,6 +33,7 @@
   <span class="kicker">Lesson 4 of 13</span><span class="readtime">⏱ about 35 min</span>
   <h1>Memory and context: CLAUDE.md and context management</h1>
   <p class="lead">The difference between "Claude that works okay" and "Claude that feels like a veteran teammate" is almost always one small file: CLAUDE.md. In this lesson we'll teach Claude our project once — and keep conversations sharp and focused.</p>
+  <p class="docref">📖 Official docs for this lesson: <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Memory</a> · If anything here doesn't match what you see, the docs win — and we'd love to <a href="feedback.html">hear about it</a>.</p>
 
   <h2>What you'll learn</h2>
   <ul class="checklist">
@@ -79,8 +80,13 @@
   </div>
 
   <h3>Updating as you work</h3>
-  <p>Caught yourself explaining something to Claude for the second time? That's a sign it belongs in memory. Start a message with a hash <code>#</code> — and Claude will offer to add it to the memory file:</p>
-  <pre><code># always use axios, not fetch, in this project</code></pre>
+  <p>Caught yourself explaining something to Claude for the second time? That's a sign it belongs in memory. There are two ways to save it:</p>
+  <ul>
+    <li><strong>Ask for it explicitly</strong>, right in the conversation:
+      <pre><code>add to CLAUDE.md: in this project we always use axios, not fetch</code></pre>
+    </li>
+    <li><strong>The <code>/memory</code> command</strong> — lists all your memory files (project, personal and global) and opens them for editing.</li>
+  </ul>
 
   <h3>Three memory levels</h3>
   <div class="table-scroll">
@@ -237,6 +243,7 @@ and numbers and code stay LTR.</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 4.1</span> A first CLAUDE.md</div>
     <p>In a project you worked on in previous lessons, run <code>/init</code>. Read the generated file, delete anything unnecessary, and add two personal rules of your own (e.g. "user-facing text in Hebrew"). Open a new conversation and check the rules really apply.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>In a new session (after <code>/clear</code>), without mentioning the rule, ask "add a new button" — and the button text follows your rule.</div>
     <details class="solution"><summary>How to verify it works</summary>
       <p>After <code>/clear</code>, ask for something the rule should affect — e.g. "add a new button" — and check the text comes out in the right language without asking. If so: memory works.</p>
     </details>
@@ -245,6 +252,7 @@ and numbers and code stay LTR.</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 4.2</span> Global memory</div>
     <p>Create <code dir="ltr">~/.claude/CLAUDE.md</code> with 2–3 preferences that are always true for you (language, answer style, favorite tools). Open Claude in two different folders and verify the preferences apply in both.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>In two different folders ask "which of my personal preferences do you know?" — in both, Claude lists the preferences from the file and answers in the language you set.</div>
     <details class="solution"><summary>Sample content</summary>
       <pre><code># Personal preferences
 - answer me in Hebrew, code in English
@@ -256,6 +264,7 @@ and numbers and code stay LTR.</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">Exercise 4.3</span> Passing the baton between conversations</div>
     <p>Start a multi-step task (e.g.: an "About" page + navigation + styling). Midway, ask Claude to write a progress summary to <code>PROGRESS.md</code>. Run <code>/clear</code>, then: "read PROGRESS.md and continue where we stopped". Verify it truly picks up correctly.</p>
+    <div class="success-check"><span class="sc-title">🎯 How you know you succeeded</span>After <code>/clear</code>, Claude carries on from exactly the next step without asking "what did we do?", and doesn't duplicate work — for example, no second "About" page appears.</div>
     <details class="solution"><summary>Why this matters</summary>
       <p>This technique — keeping state in files instead of conversation memory — is a cornerstone of autonomous agents (Lesson 11). An agent that runs for hours needs "external memory" that survives context resets. You're already practicing it by hand.</p>
     </details>

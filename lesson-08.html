@@ -33,6 +33,7 @@
   <span class="kicker">פרק 8 מתוך 13</span><span class="readtime">⏱ כ-25 דק'</span>
   <h1>Subagents — צוות של סוכני משנה</h1>
   <p class="lead">למה סוכן אחד כשאפשר צוות? Subagents הם סוכנים מתמחים — בודק קוד, כותב טסטים, חוקר — שהסוכן הראשי מפעיל בעצמו כשמשימה מתאימה להם. כל אחד עם ההנחיות שלו, הכלים שלו, וחלון הקשר נקי משלו.</p>
+  <p class="docref">📖 התיעוד הרשמי לנושא הפרק: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Subagents</a> · אם משהו כאן לא תואם למה שאתם רואים — התיעוד קובע, ונשמח <a href="feedback.html">לשמוע</a>.</p>
 
   <h2>מה נלמד בפרק</h2>
   <ul class="checklist">
@@ -109,6 +110,7 @@ tools: Read, Grep, Glob
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 8.1</span> מקימים את הצוות</div>
     <p>צרו את <code>code-reviewer</code> בפרויקט שלכם (העתיקו מהדוגמה והתאימו לכללים שלכם). עשו שינוי קוד עם באג קטן בכוונה (למשל תנאי הפוך), ובקשו סקירה. בדקו שהבאג נתפס ושמקבלים דוח מדורג.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>בממשק רואים שהמשימה הועברה ל‑code-reviewer; הדוח מציין את הבאג ששתלתם עם קובץ ושורה בדרגת ״קריטי״; ו‑<code dir="ltr">git diff</code> לא השתנה בזמן הסקירה — הסוקר לא ערך כלום.</div>
     <details class="solution"><summary>מה אמור לקרות</summary>
       <p>תראו בממשק שהמשימה נמסרת ל‑subagent (סימון נפרד), והדוח יחזור מובנה לפי ההנחיות. אם הסוקר "מפספס" את הבאג — חדדו את ה‑system prompt שלו. כתיבת הנחיות לסוכן היא מיומנות שמתאמנים עליה.</p>
     </details>
@@ -117,6 +119,7 @@ tools: Read, Grep, Glob
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 8.2</span> שרשרת עבודה</div>
     <p>צרו גם את <code>test-writer</code>, ואז תנו לסוכן הראשי משימה משולבת: "הוסף פונקציית חישוב הנחה לפי כמות, תן ל‑test-writer לכסות אותה בטסטים, ואז תן ל‑code-reviewer לסקור את הכול". צפו בניהול הצוות.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>קובץ טסטים חדש קיים, ו‑<code>npm test</code> (או הפקודה המקבילה) עובר כשאתם מריצים אותו בעצמכם. שוברים בכוונה את פונקציית ההנחה — והטסטים נכשלים.</div>
     <details class="solution"><summary>מה לחפש</summary>
       <p>הסוכן הראשי מתפקד כמנהל: כותב את הקוד, מאציל את הטסטים, מאציל את הסקירה, ומאחד את התוצאות. אם הסקירה מעלה ממצא קריטי — בקשו ממנו לתקן ולהריץ סקירה חוזרת. קיבלתם pipeline איכות שלם בפקודה אחת.</p>
     </details>
@@ -125,6 +128,7 @@ tools: Read, Grep, Glob
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 8.3</span> סוכן משלכם</div>
     <p>חשבו על התמחות שחסרה <em>לכם</em> — מתעד API? בודק נגישות? מתרגם UI? — וכתבו לה subagent מלא: description שגורם לו להיקרא בזמן הנכון, כלים לפי הצורך האמיתי, ותהליך עבודה מפורט. הפעילו אותו על משימה אמיתית.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>ה‑subagent נקרא לפחות פעם אחת בלי שציינתם את שמו, הפלט שלו בפורמט שהגדרתם, ואם לא נתתם לו כלי עריכה — בקשה ממנו לערוך נכשלת.</div>
     <details class="solution"><summary>רעיון לדוגמה</summary>
       <p>‏<code dir="ltr">a11y-checker</code>: כלים Read/Grep/Glob בלבד; בודק alt לתמונות, ניגודיות צבעים, תוויות לטפסים, ניווט מקלדת; מחזיר דוח עם חומרה ותיקון מוצע לכל ממצא. עובד מצוין בשילוב עם Playwright מפרק 7.</p>
     </details>

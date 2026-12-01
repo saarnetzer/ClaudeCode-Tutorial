@@ -33,6 +33,7 @@
   <span class="kicker">פרק 10 מתוך 13</span><span class="readtime">⏱ כ-25 דק'</span>
   <h1>מצב Headless ואוטומציה ב‑CI</h1>
   <p class="lead">עד עכשיו ישבתם מול Claude. בפרק הזה קמים מהכיסא: נריץ אותו כפקודה בסקריפט, נשלב אותו ב‑GitHub Actions, ונלמד לתייג <code dir="ltr">@claude</code> ב‑Pull Request — כך שהוא עובד גם כשאתם ישנים. זה הצעד הראשון לאוטונומיה אמיתית.</p>
+  <p class="docref">📖 התיעוד הרשמי לנושא הפרק: <a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener">Headless</a> · <a href="https://code.claude.com/docs/en/github-actions" target="_blank" rel="noopener">GitHub Actions</a> · אם משהו כאן לא תואם למה שאתם רואים — התיעוד קובע, ונשמח <a href="feedback.html">לשמוע</a>.</p>
 
   <h2>מה נלמד בפרק</h2>
   <ul class="checklist">
@@ -128,6 +129,14 @@ jobs:
             וטסטים חסרים. כתוב את הסקירה כתגובה ל-PR, בעברית,
             מדורגת לפי חומרה.</code></pre>
   <p>מוסיפים את מפתח ה‑API כ‑Secret בהגדרות הריפו (<code dir="ltr">ANTHROPIC_API_KEY</code>) — ומעכשיו כל PR מקבל סוקר אוטומטי תוך דקות מפתיחתו.</p>
+  <div class="callout tip">
+    <span class="co-title">✅ יש לכם מנוי Pro/Max ולא מפתח API?</span>
+    הריצו במחשב <code dir="ltr">claude setup-token</code>. הפקודה מפיקה טוקן ארוך־טווח שמשויך למנוי. שמרו אותו כ‑Secret בשם <code dir="ltr">CLAUDE_CODE_OAUTH_TOKEN</code>, ובקובץ ה‑workflow החליפו את השורה <code dir="ltr">anthropic_api_key</code> ב‑<code dir="ltr">claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}</code>.
+  </div>
+  <div class="callout warn">
+    <span class="co-title">⚠️ זכרו את פרק 9</span>
+    סוכן שמגיב לתגובות ב‑issues וב‑PRs קורא טקסט שכל אחד יכול לכתוב — זה בדיוק תרחיש הזרקת הפרומפט. תנו ל‑workflow רק את ההרשאות שהוא צריך (שדה <code>permissions</code> בקובץ), וודאו שכל שינוי שלו עובר דרך PR שאדם מאשר.
+  </div>
 
   <div class="callout tip">
     <span class="co-title">✅ כל מה שבניתם עד עכשיו — עובד גם כאן</span>
@@ -177,6 +186,7 @@ gh pr create --fill</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 10.1</span> headless ראשון</div>
     <p>הריצו שלוש פקודות <code dir="ltr">claude -p</code> על פרויקט שלכם: אחת לשאלה על הקוד, אחת עם pipe של קובץ פנימה, ואחת עם <code dir="ltr">--output-format json</code>. הסתכלו על מבנה ה‑JSON שחוזר.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>שלוש הפקודות מסתיימות בלי לפתוח ממשק אינטראקטיבי, ו‑<code dir="ltr">claude -p "..." --output-format json | jq -r .result</code> מדפיס רק את התשובה. <code dir="ltr">jq .total_cost_usd</code> מחזיר מספר.</div>
     <details class="solution"><summary>מה לחפש ב-JSON</summary>
       <p>שדות כמו <code>result</code> (התשובה), עלות הריצה ומספר הסבבים. באוטומציה אמיתית כדאי לנטר את שדה העלות — כך שומרים על תקציב ומזהים ריצות שהשתוללו.</p>
     </details>
@@ -185,6 +195,7 @@ gh pr create --fill</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 10.2</span> סקריפט תחזוקה</div>
     <p>כתבו סקריפט (אפשר לבקש מ‑Claude לכתוב אותו!) שרץ עם <code dir="ltr">claude -p</code> ומבצע משימת תחזוקה אמיתית בפרויקט שלכם: תיקון lint, עדכון README לפי הקוד, או הוספת JSDoc לפונקציות ציבוריות. הקפידו על <code dir="ltr">--allowedTools</code> מינימלי ו‑<code dir="ltr">--max-turns</code>.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>הסקריפט רץ מתחילה ועד סוף בלי שאלות אישור, <code dir="ltr">git diff</code> מכיל רק את סוג השינוי שביקשתם, ובהרצה שנייה מיד אחריה השינויים קטנים או אפסיים.</div>
     <details class="solution"><summary>נקודת בקרה</summary>
       <p>לפני ההרצה עשו קומיט; אחרי — <code dir="ltr">git diff</code> לביקורת. אם הסקריפט נעצר על הרשאה חסרה, הוסיפו בדיוק את הכלי שנחסם ל‑allowedTools — לא הכול. כך בונים אוטומציה בהרשאות מינימום, איטרטיבית.</p>
     </details>
@@ -193,6 +204,7 @@ gh pr create --fill</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 10.3</span> ‏@claude בריפו אמיתי</div>
     <p>דרוש: חשבון GitHub וריפו משלכם (<a href="git-basics.html#github-account">מדריך ההקמה</a> אם עוד אין). בריפו שלכם, הריצו <code dir="ltr">/install-github-app</code> והשלימו את ההגדרה. פתחו issue עם תיאור פיצ'ר קטן ומדויק, ותייגו: <code dir="ltr">@claude תממש את זה ותפתח PR</code>. סקרו את ה‑PR שנוצר — בעין ביקורתית, כאילו כתב אותו מפתח חדש בצוות.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>נוצר PR שמקושר ל‑issue, בדיקות ה‑CI שלו ירוקות, ואתם הרצתם את הפיצ'ר מקומית וראיתם שהוא עובד — לפני שמיזגתם.</div>
     <details class="solution"><summary>מה אמור לקרות</summary>
       <p>תוך דקות תראו את Claude מגיב על ה‑issue עם checklist התקדמות, ובסוף — קישור ל‑PR מוכן. אם התוצאה לא מושלמת, המשיכו את הדיאלוג בתגובות ה‑PR עצמו: <code dir="ltr">@claude הכפתור צריך להיות גם במובייל</code>. זו העברת מקל מלאה לעבודה אסינכרונית.</p>
     </details>

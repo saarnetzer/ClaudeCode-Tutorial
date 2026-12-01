@@ -33,6 +33,7 @@
   <span class="kicker">פרק 6 מתוך 13</span><span class="readtime">⏱ כ-25 דק'</span>
   <h1>Hooks — אוטומציה של תהליך העבודה</h1>
   <p class="lead">עד עכשיו ביקשנו מ‑Claude לעשות דברים. Hooks הם ההפך: קוד <em>שלכם</em> שרץ אוטומטית סביב הפעולות של Claude — בלי לבקש, בלי לסמוך על זיכרון, במאה אחוז מהמקרים. זה ההבדל בין "בבקשה תריץ פורמט" לבין "פורמט רץ תמיד, נקודה".</p>
+  <p class="docref">📖 התיעוד הרשמי לנושא הפרק: <a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">Hooks</a> · אם משהו כאן לא תואם למה שאתם רואים — התיעוד קובע, ונשמח <a href="feedback.html">לשמוע</a>.</p>
 
   <h2>מה נלמד בפרק</h2>
   <ul class="checklist">
@@ -71,7 +72,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "npx prettier --write \"$CLAUDE_FILE_PATHS\" 2&gt;/dev/null || true"
+            "command": "f=$(jq -r '.tool_input.file_path') &amp;&amp; npx prettier --write \"$f\" 2&gt;/dev/null || true"
           }
         ]
       }
@@ -79,6 +80,14 @@
   }
 }</code></pre>
   <p>מה קורה כאן: בכל פעם ש‑Claude עורך או כותב קובץ (<code>matcher</code> תופס את הכלים Edit ו‑Write), רץ prettier על הקובץ שנגעו בו. מעכשיו אין "שכחתי לפרמט" — יש חוק טבע.</p>
+  <h3>איך ה‑Hook יודע על איזה קובץ מדובר?</h3>
+  <p>‏Claude Code שולח לכל Hook את פרטי הפעולה כ‑<strong>JSON דרך stdin</strong>. בעריכת קובץ, הנתיב המלא נמצא בשדה <code dir="ltr">tool_input.file_path</code>. בדוגמה למעלה הכלי <code>jq</code> שולף את הנתיב מה‑JSON (צריך שיהיה מותקן: <code dir="ltr">brew install jq</code>, <code dir="ltr">apt install jq</code> או <code dir="ltr">winget install jqlang.jq</code>). כך נראה הקלט:</p>
+  <pre><code>{
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Edit",
+  "tool_input": { "file_path": "/home/me/project/src/app.js", ... }
+}</code></pre>
+  <p>בנוסף, המשתנה <code dir="ltr">$CLAUDE_PROJECT_DIR</code> מכיל את תיקיית השורש של הפרויקט — השתמשו בו כשה‑Hook צריך נתיב קבוע, למשל לסקריפט או לקובץ לוג.</p>
 
   <div class="callout info">
     <span class="co-title">💡 למה לא פשוט לכתוב את זה ב‑CLAUDE.md?</span>
@@ -146,6 +155,7 @@ sys.exit(0)</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 6.1</span> Hook ראשון</div>
     <p>הגדירו PostToolUse שרץ אחרי כל עריכת קובץ ומוסיף שורת לוג לקובץ <code dir="ltr">.claude/edits.log</code> (תאריך + נתיב). בקשו מ‑Claude לערוך משהו, ובדקו שהלוג מתעדכן. טיפ: אפשר לבקש מ‑Claude עצמו לכתוב את ההגדרה!</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>אחרי שתי עריכות, <code dir="ltr">cat .claude/edits.log</code> מציג שתי שורות עם תאריך ונתיב מלא. אם מופיע רק תאריך בלי נתיב — <code>jq</code> כנראה לא מותקן.</div>
     <details class="solution"><summary>פתרון לדוגמה</summary>
       <pre><code>{
   "hooks": {
@@ -155,21 +165,25 @@ sys.exit(0)</code></pre>
         "hooks": [
           {
             "type": "command",
-            "command": "echo \"$(date '+%F %T') $CLAUDE_FILE_PATHS\" &gt;&gt; .claude/edits.log"
+            "command": "echo \"$(date '+%F %T') $(jq -r '.tool_input.file_path')\" &gt;&gt; \"$CLAUDE_PROJECT_DIR/.claude/edits.log\""
           }
         ]
       }
     ]
   }
 }</code></pre>
-      <p>ב‑Windows החליפו את הפקודה ב: <code dir="ltr">powershell -c "Add-Content .claude/edits.log \"$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $env:CLAUDE_FILE_PATHS\""</code></p>
-      <p>לוג כזה הוא דרך מצוינת "לראות" מה סוכן עשה בריצות ארוכות.</p>
+      <p>ב‑Windows, שמרו את הסקריפט הבא וקבעו את הפקודה ל‑<code dir="ltr">powershell -NoProfile -File .claude/hooks/log-edit.ps1</code>. הוא קורא את אותו JSON מ‑stdin:</p>
+      <pre><span class="pre-label">.claude/hooks/log-edit.ps1</span><code>$data = [Console]::In.ReadToEnd() | ConvertFrom-Json
+$line = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $($data.tool_input.file_path)"
+Add-Content -Path "$env:CLAUDE_PROJECT_DIR\.claude\edits.log" -Value $line</code></pre>
+      <p>הנתיב נשלף מה‑JSON שמגיע ב‑stdin, והלוג נכתב לנתיב קבוע בעזרת <code dir="ltr">$CLAUDE_PROJECT_DIR</code>. לוג כזה הוא דרך מצוינת "לראות" מה סוכן עשה בריצות ארוכות.</p>
     </details>
   </div>
 
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 6.2</span> שומר סף משלכם</div>
     <p>כתבו PreToolUse (אפשר להתבסס על ה‑Python מלמעלה) שחוסם כל עריכה של קבצים בתיקייה <code>secrets/</code>. צרו תיקייה כזו עם קובץ דמה, ובקשו מ‑Claude במפורש לערוך אותו — וודאו שהוא נחסם ומסביר לכם למה.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>‏Claude מדווח שהעריכה נחסמה ומצטט את ההסבר שכתבתם ב‑stderr, ו‑<code dir="ltr">git diff secrets/</code> ריק. עריכה של קובץ מחוץ לתיקייה עדיין עובדת רגיל.</div>
     <details class="solution"><summary>כיוון לפתרון</summary>
       <p>ב‑matcher תפסו <code>Edit|Write</code>. בסקריפט בדקו אם <code dir="ltr">tool_input.file_path</code> מכיל <code>secrets/</code> — ואם כן, exit 2 עם הסבר ב‑stderr. החוויה החשובה: לראות ש‑Claude מקבל את החסימה, מסביר לכם אותה, ולא מנסה לעקוף.</p>
     </details>
@@ -178,8 +192,9 @@ sys.exit(0)</code></pre>
   <div class="exercise">
     <div class="ex-head"><span class="ex-badge">תרגיל 6.3</span> "באמת סיימת?"</div>
     <p>הגדירו Stop hook שמריץ את הטסטים של הפרויקט כש‑Claude מסיים לענות, וכותב את התוצאה לקובץ. שדרוג: חשבו (ובדקו בתיעוד של <code>/hooks</code>) איך Stop hook יכול להחזיר את Claude לעבודה אם הטסטים נכשלו.</p>
+    <div class="success-check"><span class="sc-title">🎯 איך יודעים שהצלחתם</span>שוברים טסט בכוונה ונותנים ל‑Claude משימה קטנה. הוא לא מסיים את התור כל עוד הטסטים אדומים — הוא ממשיך ומתקן — וקובץ התוצאות מציג בסוף ריצה ירוקה. הוא גם לא נתקע בלולאה אינסופית.</div>
     <details class="solution"><summary>כיוון לפתרון</summary>
-      <p>‏Stop hook שמסיים עם קוד 2 ומסביר ב‑stderr ("הטסטים נכשלו, תקן לפני שאתה מסיים") מחזיר את Claude לעבודה. היזהרו מלולאה אינסופית — הגבילו את הבדיקה כך שלא תיכשל לנצח. הדפוס הזה, "לא סיימת עד שהבדיקות ירוקות", הוא אחד ממנועי האוטונומיה החזקים ביותר.</p>
+      <p>‏Stop hook שמסיים עם קוד 2 ומסביר ב‑stderr ("הטסטים נכשלו, תקן לפני שאתה מסיים") מחזיר את Claude לעבודה. היזהרו מלולאה אינסופית: ה‑JSON שה‑Hook מקבל כולל שדה <code dir="ltr">stop_hook_active</code>, שערכו <code>true</code> כש‑Claude כבר ממשיך בעקבות Stop hook קודם. בדקו אותו כדי לא לחסום שוב ושוב על בעיה שלא תיפתר (‏Claude Code גם עוצר בעצמו אחרי מספר המשכים רצופים). הדפוס הזה, "לא סיימת עד שהבדיקות ירוקות", הוא אחד ממנועי האוטונומיה החזקים ביותר.</p>
     </details>
   </div>
 
