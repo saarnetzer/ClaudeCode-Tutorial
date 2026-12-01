@@ -647,3 +647,28 @@ ul.checklist li::marker { content: ""; }
 }
 .docref a { color: var(--text2); text-decoration: underline; }
 @media print { .docref { display: none; } }
+
+/* Learning tracks (home page sections + lesson chips) */
+.track {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1rem 1.15rem .3rem; margin: 1.25rem 0;
+}
+#track-beginner { border-inline-start: 4px solid var(--green); }
+#track-advanced { border-inline-start: 4px solid var(--accent); }
+.track-title { margin: .2rem 0 .4rem; color: var(--text); font-size: 1.2rem; }
+.track-meta { display: inline-block; font-size: .82rem; font-weight: 400; color: var(--text2); margin-inline-start: .4rem; }
+.track-for { color: var(--text2); font-size: .92rem; }
+.track-progress { margin: .6rem 0 .2rem; }
+.track-progress .progress-outer { height: 8px; margin: .3rem 0; }
+.track-progress .progress-label { font-size: .8rem; }
+.track .toc { margin: 1rem 0 .9rem; }
+.track-chip {
+  display: inline-block; margin-inline-start: .5rem; font-size: .78rem; font-weight: 700;
+  border-radius: 999px; padding: .12rem .7rem; text-decoration: none;
+  border: 1px solid var(--border); color: var(--text2);
+}
+.track-chip.beginner { color: var(--green); border-color: color-mix(in srgb, var(--green) 40%, transparent); }
+.track-chip.advanced { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.track-chip:hover { text-decoration: none; filter: brightness(1.15); }
+.track-finish p, .track-start p { margin: .45rem 0; }
+@media print { .track-chip { display: none; } }

@@ -34,7 +34,7 @@
     <h1>מאפס ועד <span class="grad">סוכנים אוטונומיים</span></h1>
     <p class="lead">קורס מעשי, צעד־אחר־צעד, ללימוד Claude Code — כלי הפיתוח מבוסס ה‑AI של Anthropic. מההתקנה הראשונה ועד בניית סוכנים שעובדים בשבילכם לבד: עם הסברים פשוטים, דוגמאות אמיתיות ותרגילים בכל פרק.</p>
     <div class="badges">
-      <span class="badge">🎯 13 פרקים מעשיים</span>
+      <span class="badge">🎯 13 פרקים בשני מסלולים</span>
       <span class="badge">⏱ כ-6 שעות סה״כ</span>
       <span class="badge">🏋️ 39 תרגילים עם פתרונות</span>
       <span class="badge">🇮🇱 עברית פשוטה וברורה</span>
@@ -77,7 +77,12 @@
 
   <section>
     <h2>תוכן הקורס</h2>
-    <div class="toc">
+    <div class="track" id="track-beginner">
+      <h3 class="track-title">🌱 מסלול מתחילים <span class="track-meta">פרקים 1 עד 5 · כשעתיים ורבע</span></h3>
+      <p><strong>המטרה:</strong> לעבוד עם Claude Code בביטחון, כל יום — להתקין ולהתחבר, לנסח בקשות שמביאות תוצאה, לשלוט בהרשאות, להשתמש ב‑git כרשת ביטחון, ללמד את Claude את הפרויקט שלכם, ולהפוך משימות שחוזרות על עצמן לפקודה אחת.</p>
+      <p class="track-for"><strong>מתאים ל:</strong> מי שמתחיל מאפס, וכל מי שרוצה כלי עבודה יומיומי — בלי אוטומציה ובלי סוכנים. המסלול עומד בפני עצמו, ויש לו תעודה משלו.</p>
+      <div class="track-progress" data-track="beginner"></div>
+      <div class="toc">
       <a class="chapter" href="lesson-01.html" data-lesson="l01">
         <span class="num">1</span>
         <span>
@@ -118,6 +123,14 @@
         </span>
         <span class="ch-meta">~25 דק'</span>
       </a>
+      </div>
+    </div>
+    <div class="track" id="track-advanced">
+      <h3 class="track-title">🚀 מסלול מתקדם <span class="track-meta">פרקים 6 עד 13 · כשלוש שעות ושלושה רבעים</span></h3>
+      <p><strong>המטרה:</strong> להפוך את Claude לסוכן שעובד גם כשאתם לא מולו — אוטומציה עם Hooks, חיבור לכלים חיצוניים ב‑MCP, סוכני משנה, אבטחה, הרצה ב‑CI, בניית סוכנים בקוד עם ה‑Agent SDK, וצוותי סוכנים.</p>
+      <p class="track-for"><strong>לפני שמתחילים:</strong> סיימתם את מסלול המתחילים, או שאתם כבר עובדים עם Claude Code באופן שוטף ומכירים מצבי הרשאות, CLAUDE.md ו‑git. לא בטוחים? בראש פרק 6 יש בדיקה עצמית קצרה.</p>
+      <div class="track-progress" data-track="advanced"></div>
+      <div class="toc">
       <a class="chapter" href="lesson-06.html" data-lesson="l06">
         <span class="num">6</span>
         <span>
@@ -182,6 +195,7 @@
         </span>
         <span class="ch-meta">~35 דק'</span>
       </a>
+      </div>
     </div>
   </section>
 
@@ -195,7 +209,7 @@
     <h2>איך ללמוד נכון מהקורס הזה</h2>
     <ol>
       <li><strong>עושים, לא רק קוראים.</strong> כל פרק כולל תרגילים — פתחו טרמינל לצד הדפדפן ובצעו אותם באמת. המיומנות נקנית בעשייה.</li>
-      <li><strong>לפי הסדר.</strong> הפרקים בנויים זה על זה: פרק 13 מניח שאתם שולטים בכל מה שלפניו.</li>
+      <li><strong>לפי הסדר.</strong> הפרקים בנויים זה על זה. מסלול המתחילים (פרקים 1 עד 5) עומד בפני עצמו; המסלול המתקדם מניח שאתם שולטים בו.</li>
       <li><strong>פתרון רק אחרי ניסיון.</strong> לכל תרגיל מצורף פתרון מוסתר — הציצו בו רק אחרי שניסיתם לבד.</li>
       <li><strong>סמנו התקדמות.</strong> בסוף כל פרק יש כפתור "הושלם" — הוא שומר את ההתקדמות בדפדפן שלכם.</li>
     </ol>
